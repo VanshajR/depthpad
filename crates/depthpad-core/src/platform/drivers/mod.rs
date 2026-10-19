@@ -57,6 +57,9 @@ pub trait StreamSink: Send + Sync + 'static {
     /// The keyboard turned out to be this variant of the model being run (see
     /// `device::variant`): the app switches to it.
     fn identified(&self, _variant: &'static crate::device::Model) {}
+    /// Raw traffic with the keyboard (`dir`: "set-feature", "write", "get-feature" for a
+    /// feature report read back, "input"), for the keyboard report tool. Data excludes the ID.
+    fn trace(&self, _dir: &'static str, _report_id: u8, _data: &[u8]) {}
 }
 
 pub struct StreamStatus {

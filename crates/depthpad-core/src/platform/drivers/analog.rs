@@ -107,7 +107,7 @@ impl Drop for AnalogReader {
 
 /// Send reports; feature reports asked for are read and handed to the protocol, and anything it
 /// sends in reply is sent too. Returns the last complete key set seen.
-fn send(dev: &mut HidCollection, proto: &mut dyn AnalogProtocol, outs: Vec<Out>) -> io::Result<Option<Keys>> {
+fn send(dev: &mut HidCollection, proto: &mut dyn AnalogProtocol, outs: Vec<Out>, sink: &dyn StreamSink) -> io::Result<Option<Keys>> {
     let mut queue: std::collections::VecDeque<Out> = outs.into();
     let mut keys = None;
     let mut sent = 0;
@@ -121,12 +121,17 @@ fn send(dev: &mut HidCollection, proto: &mut dyn AnalogProtocol, outs: Vec<Out>)
         r.extend_from_slice(&o.data);
         match o.kind {
             OutKind::Write => {
+                sink.trace("write", o.report_id, &o.data);
                 dev.write(&r, 100)?;
             }
-            OutKind::Feature => dev.set_feature(&r)?,
+            OutKind::Feature => {
+                sink.trace("set-feature", o.report_id, &o.data);
+                dev.set_feature(&r)?
+            }
             OutKind::Pause(ms) => std::thread::sleep(Duration::from_millis(ms as u64)),
             OutKind::GetFeature(len) => {
                 let data = dev.get_feature(o.report_id, len)?;
+                sink.trace("get-feature", o.report_id, &data);
                 let (k, more) = proto.feature(o.report_id, &data);
                 if k.is_some() {
                     keys = k;
@@ -223,7 +228,7 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
         if stop.load(Ordering::SeqCst) {
             if let Some(k) = kb.as_mut() {
                 let outs = k.proto.stop();
-                let _ = send(&mut k.dev, k.proto.as_mut(), outs);
+                let _ = send(&mut k.dev, k.proto.as_mut(), outs, sink.as_ref());
             }
             break;
         }
@@ -236,7 +241,7 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
                 Ok(mut o) => {
                     *status.error.lock() = None;
                     let start = o.proto.start();
-                    if let Err(e) = send(&mut o.dev, o.proto.as_mut(), start) {
+                    if let Err(e) = send(&mut o.dev, o.proto.as_mut(), start, sink.as_ref()) {
                         sink.event(format!("{}: {e}", model.name));
                         std::thread::sleep(Duration::from_millis(1000));
                         continue;
@@ -263,9 +268,10 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
         let result: io::Result<()> = (|| {
             let mut complete = None;
             if let Some((id, data)) = read? {
+                sink.trace("input", id, &data);
                 let (keys, outs) = k.proto.input(id, &data);
                 complete = keys;
-                if let Some(more) = send(&mut k.dev, k.proto.as_mut(), outs)? {
+                if let Some(more) = send(&mut k.dev, k.proto.as_mut(), outs, sink.as_ref())? {
                     complete = Some(more);
                 }
             }
@@ -273,7 +279,7 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
             if outs.is_empty() && k.proto.read_timeout_ms().is_none() {
                 std::thread::sleep(Duration::from_millis(1)); // nothing to read or send
             }
-            if let Some(more) = send(&mut k.dev, k.proto.as_mut(), outs)? {
+            if let Some(more) = send(&mut k.dev, k.proto.as_mut(), outs, sink.as_ref())? {
                 complete = Some(more);
             }
             if let Some(keys) = complete {
@@ -334,7 +340,7 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
             last_report = t;
             if let Some(k) = kb.as_mut() {
                 let start = k.proto.start();
-                if send(&mut k.dev, k.proto.as_mut(), start).is_err() {
+                if send(&mut k.dev, k.proto.as_mut(), start, sink.as_ref()).is_err() {
                     kb = None;
                 }
             }

@@ -1,19 +1,24 @@
 //! depthpad-probe: creates a keyboard report, the information needed to add support for a
 //! Hall-effect keyboard to Depthpad. See docs/KEYBOARD_REPORTS.md.
 //!
-//! It only listens. It sends nothing to the keyboard (no commands, no settings), and records key
-//! events and reports only during the guided steps, so nothing typed elsewhere ends up in the
-//! report. The report is a JSON file the user can read before sharing it.
+//! For a keyboard Depthpad doesn't support, it only listens: it sends nothing to the keyboard.
+//! For one it already supports, it also runs Depthpad's own driver, exactly as the app would, and
+//! records what that sends and what comes back (board number, firmware, travel units, raw depth),
+//! which is what a "supported but reads wrong" report needs. Key events and reports are recorded
+//! only during the guided steps, so nothing typed elsewhere ends up in the report. The report is
+//! a JSON file the user can read before sharing it.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io::{self, BufRead, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use depthpad_core::device::{self, Model, UsbMatch};
+use depthpad_core::platform::drivers::{self, Connected, StreamSink, StreamState};
 use depthpad_core::platform::hid::{input_report_ids, HidCollection};
 use depthpad_core::platform::rawinput::DeviceKeys;
+use depthpad_core::protocols::Sample;
 use parking_lot::Mutex;
 use serde::Serialize;
 
@@ -28,6 +33,9 @@ struct Report {
     windows: String,
     keyboard: KeyboardInfo,
     already_supported_as: Option<String>,
+    /// Depthpad's own driver, run on a supported keyboard.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    depthpad_session: Option<SessionRecord>,
     collections: Vec<CollectionInfo>,
     steps: Vec<StepRecord>,
     notes: Vec<String>,
@@ -68,6 +76,77 @@ struct StepRecord {
     key_events: Vec<(u64, u16, u8)>,
     /// Input reports per collection (by usage page:usage): [ms, report id, hex data, repeats].
     reports: BTreeMap<String, Vec<(u64, u8, String, u32)>>,
+    /// Depthpad's driver traffic during the step (supported keyboards): [ms, direction, report
+    /// id, hex data, repeats]. Directions: set-feature / write (sent), get-feature (read back), input.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    driver_traffic: Vec<Traffic>,
+    /// Depth Depthpad computed, when it changed: [ms, key position, HID usage, travel in 0.01 mm,
+    /// full stroke in 0.1 mm].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    depths: Vec<(u64, u8, u16, u16, u16)>,
+    #[serde(skip)]
+    last_depth: HashMap<u8, u16>,
+}
+
+type Traffic = (u64, &'static str, u8, String, u32);
+
+#[derive(Serialize, Default)]
+struct SessionRecord {
+    model: String,
+    /// What the driver reported: [ms since it started, text].
+    events: Vec<(u64, String)>,
+    identified_as: Option<String>,
+    /// Driver traffic outside the steps (connecting, restarts, stopping), as in `driver_traffic`.
+    traffic_outside_steps: Vec<Traffic>,
+}
+
+/// Same-direction, same-data entries in a row are counted instead of stored.
+fn push_traffic(list: &mut Vec<Traffic>, entry: Traffic) {
+    if let Some(last) = list.last_mut().filter(|l| (l.1, l.2, &l.3) == (entry.1, entry.2, &entry.3)) {
+        last.4 += 1;
+    } else if list.len() < MAX_REPORTS {
+        list.push(entry);
+    }
+}
+
+/// Takes what Depthpad's driver reports: into the running step, or the session record.
+struct ProbeSink {
+    t0: Instant,
+    model: &'static Model,
+    steps: Sink,
+    session: Mutex<SessionRecord>,
+}
+
+impl StreamSink for ProbeSink {
+    fn sample(&self, s: Sample, _t: f64) {
+        let mut g = self.steps.lock();
+        let Some((t0, step)) = g.as_mut() else { return };
+        if step.last_depth.insert(s.position, s.travel) == Some(s.travel) || step.depths.len() >= MAX_REPORTS {
+            return;
+        }
+        let hid = self.model.keys.get(&s.position).map_or(0, |k| k.hid);
+        step.depths.push((t0.elapsed().as_millis() as u64, s.position, hid, s.travel, s.stroke));
+    }
+    fn lost(&self) {}
+    fn connected(&self, _c: Connected) {}
+    fn event(&self, text: String) {
+        self.session.lock().events.push((self.t0.elapsed().as_millis() as u64, text));
+    }
+    fn identified(&self, variant: &'static Model) {
+        self.session.lock().identified_as = Some(variant.name.clone());
+    }
+    fn trace(&self, dir: &'static str, report_id: u8, data: &[u8]) {
+        let mut g = self.steps.lock();
+        match g.as_mut() {
+            Some((t0, step)) => {
+                push_traffic(&mut step.driver_traffic, (t0.elapsed().as_millis() as u64, dir, report_id, hex(data), 1))
+            }
+            None => {
+                let ms = self.t0.elapsed().as_millis() as u64;
+                push_traffic(&mut self.session.lock().traffic_outside_steps, (ms, dir, report_id, hex(data), 1))
+            }
+        }
+    }
 }
 
 fn hex(b: &[u8]) -> String {
@@ -164,7 +243,8 @@ const STEPS: &[(&str, &str, f64)] = &[
 fn main() {
     println!("Depthpad keyboard report {VERSION}");
     println!("Creates a file describing your keyboard, so support for it can be added to Depthpad.");
-    println!("It only listens: nothing is sent to the keyboard and no settings change.\n");
+    println!("For a keyboard Depthpad doesn't support yet, it only listens: nothing is sent to it.");
+    println!("For one it supports, it talks to it the same way the Depthpad app does. No settings change.\n");
 
     let api = match hidapi::HidApi::new() {
         Ok(a) => a,
@@ -215,7 +295,7 @@ fn main() {
             continue;
         }
         if let Some(m) = device::models().iter().find(|m| m.matches(vid, pid, d.usage_page(), d.usage())) {
-            supported = Some(m.name.clone());
+            supported = Some(m);
         }
         let descriptor = api.open_path(d.path()).ok().and_then(|h| {
             let mut buf = vec![0u8; 4096];
@@ -235,8 +315,10 @@ fn main() {
         });
     }
     println!("\nFound {} HID collections on this keyboard.", collections.len());
-    if let Some(s) = &supported {
-        println!("Depthpad already supports this keyboard (as {s}). A report still helps if it doesn't work right.");
+    if let Some(m) = supported {
+        println!("Depthpad already supports this keyboard (as {}). A report still helps if it doesn't work right.", m.name);
+        println!("Close the Depthpad app (and the keyboard's own software) now, so the two don't share the keyboard.");
+        ask("Press Enter when they're closed.");
     }
 
     // key events from this keyboard only, during steps
@@ -255,6 +337,32 @@ fn main() {
         Box::new(|| {}),
     );
     let listening = listen(&mut collections, &sink);
+
+    // a supported keyboard: run Depthpad's driver too, recording what it sends and reads
+    let probe_sink = supported.map(|m| {
+        let session = Mutex::new(SessionRecord { model: m.name.clone(), ..Default::default() });
+        Arc::new(ProbeSink { t0: Instant::now(), model: m, steps: sink.clone(), session })
+    });
+    let mut session = probe_sink.as_ref().map(|ps| {
+        print!("\nConnecting the way Depthpad does...");
+        let _ = io::stdout().flush();
+        let s = drivers::start(ps.model, ps.clone());
+        // the driver counts as streaming once its setup is sent; give the replies time to arrive
+        let start = Instant::now();
+        while start.elapsed() < Duration::from_secs(3) && s.status().error.lock().is_none() {
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        let error = s.status().error.lock().clone();
+        match error {
+            Some(e) => println!(" it didn't connect: {e}"),
+            None if *s.status().state.lock() == StreamState::Streaming => println!(" done."),
+            None => println!(" no answer yet; the steps still record what happens."),
+        }
+        for (_, e) in &ps.session.lock().events {
+            println!("  {e}");
+        }
+        s
+    });
 
     println!("\nNow a few short steps ({} in all). Follow each one while the countdown runs.", STEPS.len());
     println!("If the keyboard's own software is open (configurator, web driver), close it first.\n");
@@ -278,10 +386,14 @@ fn main() {
         let _ = t.join();
     }
     keys.stop();
+    if let Some(s) = session.as_mut() {
+        s.stop();
+    }
 
     let mut notes = Vec::new();
     let vendor_reports: usize = steps.iter().map(|s| s.reports.values().map(Vec::len).sum::<usize>()).sum();
-    if vendor_reports == 0 {
+    let driver_depths: usize = steps.iter().map(|s| s.depths.len()).sum();
+    if vendor_reports == 0 && driver_depths == 0 {
         notes.push("No collection sent anything while keys moved. The keyboard most likely only sends analog data after its \
                     own software switches it on; a USB capture of that software (docs/KEYBOARD_REPORTS.md) is the next step."
             .into());
@@ -297,7 +409,8 @@ fn main() {
             product: (!product.is_empty()).then_some(product.clone()),
             release: format!("{:x}.{:02x}", release >> 8, release & 0xFF),
         },
-        already_supported_as: supported,
+        already_supported_as: supported.map(|m| m.name.clone()),
+        depthpad_session: probe_sink.map(|ps| std::mem::take(&mut *ps.session.lock())),
         collections,
         steps,
         notes,

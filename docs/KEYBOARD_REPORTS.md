@@ -21,7 +21,9 @@ Then [open a keyboard support request](https://github.com/VanshajR/depthpad/issu
 
 ## What's in it, and what isn't
 
-The report tool **only listens**. It sends nothing to the keyboard and changes no settings.
+For a keyboard Depthpad doesn't support yet, the report tool **only listens**. It sends nothing to the keyboard and changes no settings.
+
+For a keyboard Depthpad already supports (it says so after you pick it), it also connects the same way the Depthpad app does, so the report shows what the keyboard answers: its board number, firmware and travel units, the raw depth data and the depth Depthpad worked out from it. That's what's needed when a supported keyboard reads wrong. Close the Depthpad app first; it still changes no settings.
 
 It contains:
 
