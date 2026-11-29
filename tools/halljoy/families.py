@@ -70,9 +70,9 @@ def presets(protocol):
     return {product: preset for proto, product, preset in _IDS if proto == protocol}
 
 
-# (brand, model) -> codes in the key matrix with no physical key, checked against product photos.
-# Zero 68: a 67-key ANSI 65%, so no F1-F12 row, ISO # or ISO backslash.
-# EWEADN DEEP68 / ZAP68: sold as 68-key boards, so no F1-F12 row.
+# (brand, model) -> codes in the key matrix with no physical key.
+# Zero 68: a 67-key ANSI 65% in product photos, so no F1-F12 row, ISO # or ISO backslash.
+# EWEADN DEEP68 / ZAP68: sold as 68-key boards, so no F1-F12 row (not checked against photos).
 _F_ROW = tuple(range(0x3A, 0x46))
 _ABSENT = {
     ("XINMENG", "Zero 68"): (*_F_ROW, 0x32, 0x64),
