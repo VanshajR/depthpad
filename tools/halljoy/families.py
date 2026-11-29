@@ -70,6 +70,17 @@ def presets(protocol):
     return {product: preset for proto, product, preset in _IDS if proto == protocol}
 
 
+# (brand, model) -> codes in the key matrix with no physical key, checked against product photos.
+# Zero 68: a 67-key ANSI 65%, so no F1-F12 row, ISO # or ISO backslash.
+# EWEADN DEEP68 / ZAP68: sold as 68-key boards, so no F1-F12 row.
+_F_ROW = tuple(range(0x3A, 0x46))
+_ABSENT = {
+    ("XINMENG", "Zero 68"): (*_F_ROW, 0x32, 0x64),
+    ("EWEADN", "DEEP68 HE"): _F_ROW,
+    ("EWEADN", "ZAP68 HE"): _F_ROW,
+}
+
+
 def _rongyuan():
     from gen import matrix_layout  # noqa: E402 (gen imports this module first)
     profiles = _json.load(open(_HJ + r"\docs\research\rongyuan-stream\profiles.json", encoding="utf8"))
@@ -88,8 +99,11 @@ def _rongyuan():
                 codes[(slot % 6, slot // 6)] = c
         layout = named.get(p["product"])
         key = (p["brand"], p["model"], layout or tuple(sorted(codes.items())), p["range_um"])
+        # keys the matrix lists but the board doesn't have, left out of the drawing
+        absent = _ABSENT.get((p["brand"], p["model"]), ())
+        drawn = {at: c for at, c in codes.items() if c not in absent}
         g = groups.setdefault(key, {"name": f'{p["brand"]} {p["model"]}', "vendor": p["brand"],
-                                    "layout": layout or matrix_layout(codes), "identity": [],
+                                    "layout": layout or matrix_layout(drawn), "identity": [],
                                     "travel_mm": p["range_um"] / 1000})
         g["identity"].append(p["product"])
     # Attack Shark boards: polled, fixed 3.5 mm travel, matched by board number

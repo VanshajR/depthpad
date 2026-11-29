@@ -29,7 +29,7 @@ It contains:
 
 - the keyboard's USB IDs, name and firmware revision, and your Windows version;
 - each of its USB HID collections and their report descriptors (the keyboard's own description of what it sends);
-- the reports the keyboard sent, and the keys you pressed, **only during the four steps**.
+- the reports the keyboard sent, and the keys you pressed, **only during the four steps**. For a supported keyboard it also keeps what Depthpad sent to it, and its answers while first connecting; none of that says which keys you pressed.
 
 It doesn't contain anything you type outside the steps, or anything about other devices. It's plain JSON, so you can open it in Notepad and read it before sharing.
 

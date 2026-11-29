@@ -5,8 +5,9 @@
 //! For one it already supports, it also runs Depthpad's own driver, exactly as the app would, and
 //! records what that sends and what comes back (board number, firmware, travel units, raw depth),
 //! which is what a "supported but reads wrong" report needs. Key events and reports are recorded
-//! only during the guided steps, so nothing typed elsewhere ends up in the report. The report is
-//! a JSON file the user can read before sharing it.
+//! only during the guided steps, so nothing typed elsewhere ends up in the report: outside them,
+//! only the driver's requests and the replies to its setup are kept (see `keep_outside_steps`).
+//! The report is a JSON file the user can read before sharing it.
 
 use std::collections::{BTreeMap, HashMap};
 use std::io::{self, BufRead, Write};
@@ -96,7 +97,8 @@ struct SessionRecord {
     /// What the driver reported: [ms since it started, text].
     events: Vec<(u64, String)>,
     identified_as: Option<String>,
-    /// Driver traffic outside the steps (connecting, restarts, stopping), as in `driver_traffic`.
+    /// The driver's requests outside the steps (connecting, restarts, stopping) and the replies
+    /// to its setup, as in `driver_traffic`. Nothing the keyboard sends about keys.
     traffic_outside_steps: Vec<Traffic>,
 }
 
@@ -109,12 +111,26 @@ fn push_traffic(list: &mut Vec<Traffic>, entry: Traffic) {
     }
 }
 
+/// Whether driver traffic between the steps may be recorded. Anything read from the keyboard can
+/// say which keys are pressed (input reports; the feature reads of polled keyboards), so outside
+/// the steps only what Depthpad sends is kept, plus the feature replies read while first
+/// connecting, before any depth is asked for.
+fn keep_outside_steps(dir: &str, connected: bool) -> bool {
+    match dir {
+        "set-feature" | "write" => true,
+        "get-feature" => !connected,
+        _ => false,
+    }
+}
+
 /// Takes what Depthpad's driver reports: into the running step, or the session record.
 struct ProbeSink {
     t0: Instant,
     model: &'static Model,
     steps: Sink,
     session: Mutex<SessionRecord>,
+    /// The driver has finished its first setup.
+    connected: AtomicBool,
 }
 
 impl StreamSink for ProbeSink {
@@ -128,7 +144,9 @@ impl StreamSink for ProbeSink {
         step.depths.push((t0.elapsed().as_millis() as u64, s.position, hid, s.travel, s.stroke));
     }
     fn lost(&self) {}
-    fn connected(&self, _c: Connected) {}
+    fn connected(&self, _c: Connected) {
+        self.connected.store(true, Ordering::SeqCst);
+    }
     fn event(&self, text: String) {
         self.session.lock().events.push((self.t0.elapsed().as_millis() as u64, text));
     }
@@ -141,10 +159,11 @@ impl StreamSink for ProbeSink {
             Some((t0, step)) => {
                 push_traffic(&mut step.driver_traffic, (t0.elapsed().as_millis() as u64, dir, report_id, hex(data), 1))
             }
-            None => {
+            None if keep_outside_steps(dir, self.connected.load(Ordering::SeqCst)) => {
                 let ms = self.t0.elapsed().as_millis() as u64;
                 push_traffic(&mut self.session.lock().traffic_outside_steps, (ms, dir, report_id, hex(data), 1))
             }
+            None => {}
         }
     }
 }
@@ -341,7 +360,8 @@ fn main() {
     // a supported keyboard: run Depthpad's driver too, recording what it sends and reads
     let probe_sink = supported.map(|m| {
         let session = Mutex::new(SessionRecord { model: m.name.clone(), ..Default::default() });
-        Arc::new(ProbeSink { t0: Instant::now(), model: m, steps: sink.clone(), session })
+        let connected = AtomicBool::new(false);
+        Arc::new(ProbeSink { t0: Instant::now(), model: m, steps: sink.clone(), session, connected })
     });
     let mut session = probe_sink.as_ref().map(|ps| {
         print!("\nConnecting the way Depthpad does...");
@@ -429,4 +449,34 @@ fn main() {
         Err(e) => println!("Couldn't save {}: {e}", path.display()),
     }
     ask("\nPress Enter to close.");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nothing_about_keys_is_recorded_between_steps() {
+        let sink: Sink = Arc::new(Mutex::new(None));
+        let ps = ProbeSink {
+            t0: Instant::now(),
+            model: device::fallback(),
+            steps: sink.clone(),
+            session: Mutex::new(SessionRecord::default()),
+            connected: AtomicBool::new(false),
+        };
+        let kept = |ps: &ProbeSink| ps.session.lock().traffic_outside_steps.iter().map(|t| t.1).collect::<Vec<_>>();
+        ps.trace("set-feature", 0, &[0x8F]);
+        ps.trace("get-feature", 0, &[0x8F, 1]); // a setup reply
+        ps.connected(Connected { firmware: None, to_usage: Default::default(), note: None, actuation: Default::default() });
+        ps.trace("input", 5, &[0x1B, 10, 0, 26]); // key travel from a streaming keyboard
+        ps.trace("get-feature", 0, &[10, 0]); // key travel from a polled keyboard
+        ps.trace("write", 0, &[0x1B, 0]);
+        assert_eq!(kept(&ps), ["set-feature", "get-feature", "write"]);
+        // during a step, everything is recorded in the step
+        *sink.lock() = Some((Instant::now(), StepRecord::default()));
+        ps.trace("input", 5, &[0x1B, 10, 0, 26]);
+        assert_eq!(sink.lock().as_ref().map(|(_, s)| s.driver_traffic.len()), Some(1));
+        assert_eq!(kept(&ps).len(), 3);
+    }
 }
