@@ -1,4 +1,4 @@
-//! AULA WIN 60 HE / WIN 68 HE / KP-TE153 and Redragon K673, K686 and K617 HE (iLLumiPC firmware),
+//! AULA WIN 60 HE / WIN 68 HE / KP-TE153 and Redragon K673, K686, K617, K552 and K556 HE (iLLumiPC firmware),
 //! from HallJoy's `aula_w669_protocol.cpp` and `aula_w669_backend.cpp`; and the IROK NA87 (M484
 //! controller, the same frames), from `irok_nd75_protocol.cpp`, `irok_na87_protocol.h` and
 //! `irok_na87_backend.cpp`; and the AJAZZ AK820 MAX HE wired RGB revision (M484, "SG8994HERGB"), from
@@ -8,17 +8,22 @@
 //! firmware product name, which picks the factory key matrix; 0x21/0x04 gives the travel range;
 //! 0x18/0x80 sends the key map in ten fragments (non-zero records override the factory map).
 //! Then 0x21/0x02 subscribes the mapped matrix positions and the keyboard sends one event per
-//! key change (row, column, travel).
+//! key change (row, column, travel). The WIN 68 HE, K617 and K556 report physical positions, so
+//! their factory matrix is used as it is (HallJoy's `w669.rs`).
 //!
 //! The NA87 answers 0x0D with controller "M484" and product "GK8260HERGB"; its travel scale
 //! (0x21/18/04) must be 40, its key map comes from 0x10 in six rows of 22, and its events carry
 //! an 8-bit travel of 0-40.
+//! The IROK ND75 ("X86HERGB") and E-YOOSO HZ-94 ("7187_AUSXHERGB") send the same events at their
+//! factory positions. The ARDOR GAMING Viper ("GK8163HERGB") streams raw rows like the AK820 below,
+//! in units HallJoy turns into travel from each key's highest reading (`witmod_hid.rs`).
 //!
 //! The AK820 MAX HE (M484, "SG8994HERGB", firmware V1.13.17 only) reads its key map the same way
 //! (keys may repeat), then 0x23 .. 1 streams raw sensor rows (row 1-6, 22 big-endian values) about
 //! a thousand times a second. Each sensor's range is learned from its own readings: the highest
 //! (median of three) is released, the lowest pressed, seeded with HallJoy's measured bottoms.
 
+use super::catalogs::{WITMOD_HZ94, WITMOD_ND75, WITMOD_VIPER};
 use super::{le16, Deadline, Matrix};
 use crate::protocols::analog::{AnalogProtocol, Keys, Out};
 
@@ -119,9 +124,10 @@ pub fn decode_product(d: &[u8]) -> Option<String> {
     (field >= 4 && !product.is_empty()).then_some(product)
 }
 
-/// Travel range from the 0x21/0x04 reply: (maximum, release floor).
-pub fn decode_travel(d: &[u8]) -> Option<(u16, u16)> {
-    if d.len() < LEN || d[0] != ANALOG || d[5] != 0x04 || d[4] < 6 || d[6] == 0 || d[9] == 0 {
+/// Travel range from the 0x21/0x04 reply: (maximum, release floor). The WIN 68 HE's length byte
+/// means nothing.
+pub fn decode_travel(d: &[u8], win68: bool) -> Option<(u16, u16)> {
+    if d.len() < LEN || d[0] != ANALOG || d[5] != 0x04 || (!win68 && d[4] < 6) {
         return None;
     }
     let max = d[6] as u16 | (d[9] as u16) << 8;
@@ -190,6 +196,46 @@ enum Step {
 
 /// IROK NA87 (M484) rather than iLLumiPC.
 const NA87_PRODUCT: &str = "GK8260HERGB";
+/// M484 boards whose key map isn't needed.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Fixed {
+    Nd75,
+    Hz94,
+    Viper,
+}
+
+impl Fixed {
+    fn find(controller: &str, product: &str) -> Option<Self> {
+        Some(match product.trim_end() {
+            "X86HERGB" if controller == "M484" => Self::Nd75,
+            "GK8163HERGB" if controller.trim_end() == "M484" => Self::Viper,
+            "7187_AUSXHERGB" => Self::Hz94,
+            _ => return None,
+        })
+    }
+    fn map(self) -> Map {
+        match self {
+            Self::Nd75 => WITMOD_ND75,
+            Self::Hz94 => WITMOD_HZ94,
+            Self::Viper => WITMOD_VIPER,
+        }
+    }
+}
+
+/// The Viper's depth: readings fall from about 190-400 (after / 8) as a key goes down.
+fn viper_depth(rest: &mut u16, raw: u16) -> Option<f64> {
+    let v = raw >> 3;
+    if v > 400 {
+        return None;
+    }
+    *rest = (*rest).max(v);
+    if *rest < 190 {
+        return None;
+    }
+    let full = (*rest - 150) as u32 / 40 * 200;
+    Some(((*rest - v) as f64 * 6.0 / full as f64).min(1.0))
+}
+
 /// AJAZZ AK820 MAX HE, wired RGB revision (M484).
 const AK820_PRODUCT: &str = "SG8994HERGB";
 const AK820_FIRMWARE: &str = "V1.13.17";
@@ -257,7 +303,12 @@ pub struct AulaW669 {
     na87: bool,
     /// AJAZZ AK820 MAX HE (wired RGB): the NA87's setup, then raw rows.
     ak820: bool,
+    /// Another M484 board, read at its factory positions.
+    fixed: Option<Fixed>,
+    pinged: f64,
     m484_unknown: bool,
+    /// USB product name: picks the board when the keyboard doesn't say what it is.
+    usb_name: String,
     ranges: Vec<Range>,
     row_seen: [Option<f64>; ROWS],
     live_since: Option<f64>,
@@ -278,7 +329,10 @@ impl Default for AulaW669 {
             matrix: Matrix::default(),
             na87: false,
             ak820: false,
+            fixed: None,
+            pinged: 0.0,
             m484_unknown: false,
+            usb_name: String::new(),
             ranges: vec![Range::default(); SLOTS],
             row_seen: [None; ROWS],
             live_since: None,
@@ -287,14 +341,55 @@ impl Default for AulaW669 {
     }
 }
 
+/// The firmware name of a board known by its USB product name alone.
+fn product_from_usb_name(name: &str) -> Option<&'static str> {
+    Some(match name.trim().to_ascii_uppercase().as_str() {
+        "WIN 60 HE" => "SI2825HEARGB",
+        "WIN 68 HE" => "SI2828HEARGB",
+        "KP-TE153" => "SI2851UKKZHEARGB",
+        "K556RGB-M" => "7555BRHEXYXCPARGB",
+        "K617RGB-M" | "K617RGB-MP" => "7153USHEXYXCPARGB",
+        "K617RGB-MPSP" => "7153UKHEXYXCPARGB",
+        "K617RGB-MP (PT)" | "K617RGB-MP-PT" => "7153BRHEXYXCPARGB",
+        _ => return None,
+    })
+}
+
+fn is_win68(product: &str) -> bool {
+    matches!(normalize(product).as_str(), "SI2828HEARGB" | "SI2828KZHEARGB")
+}
+
+/// Boards whose events carry physical positions whatever their key map says.
+fn is_physical(product: &str) -> bool {
+    let p = normalize(product);
+    is_win68(&p) || p == "7555BRHEXYXCPARGB" || (p.starts_with("7153") && factory_map(&p).iter().any(|&h| h != 0))
+}
+
+fn fixed_code(hid: u8) -> u16 {
+    if hid == 0xFA { 0x409 } else { hid as u16 }
+}
+
 impl AulaW669 {
+    pub fn new(usb: &crate::protocols::UsbInfo) -> Self {
+        Self { usb_name: usb.product.clone(), ..Self::default() }
+    }
+
+    fn win68(&self) -> bool {
+        self.product.as_deref().is_some_and(is_win68)
+    }
+
+    /// The control byte of the 0x21 commands.
+    fn control(&self) -> u8 {
+        if self.win68() { 0x18 } else { 0 }
+    }
+
     fn begin(&mut self, step: Step) -> Vec<Out> {
         self.step = step;
         self.deadline.start();
         match step {
             Step::Identity => vec![request(INFO, &[])],
-            Step::Travel if self.na87 => vec![request(ANALOG, &[(5, 0x18), (6, 0x04)])],
-            Step::Travel => vec![request(ANALOG, &[(6, 0x04)])],
+            Step::Travel if self.na87 || self.fixed.is_some() => vec![request(ANALOG, &[(5, 0x18), (6, 0x04)])],
+            Step::Travel => vec![request(ANALOG, &[(5, self.control()), (6, 0x04)])],
             Step::Map if self.na87 => {
                 self.map = [0; SLOTS];
                 self.received = [false; 10];
@@ -304,6 +399,15 @@ impl AulaW669 {
                 self.map = factory_map(self.product.as_deref().unwrap_or(""));
                 self.received = [false; 10];
                 vec![request(KEYMAP, &[(2, 0x80)])]
+            }
+            Step::Live if self.fixed.is_some() => {
+                self.deadline.stop();
+                (self.ranges, self.pinged) = (vec![Range::default(); SLOTS], self.now);
+                match self.fixed {
+                    Some(Fixed::Viper) => vec![request(ANALOG, &[(5, 0x18), (6, 0x03)]), request(0x23, &[(6, 1)])],
+                    Some(Fixed::Nd75) => vec![subscription(&self.map)],
+                    _ => vec![request(ANALOG, &[(5, 0x18), (6, 0x03)]), subscription(&self.map)],
+                }
             }
             Step::Live if self.ak820 => {
                 self.deadline.stop();
@@ -346,6 +450,15 @@ impl AnalogProtocol for AulaW669 {
                     let m484 = f.len() >= 5 && f[0] == "M484";
                     self.ak820 = m484 && f[4] == AK820_PRODUCT && f.get(5).is_some_and(|v| v.trim_end() == AK820_FIRMWARE);
                     self.na87 = m484 && (f[4] == NA87_PRODUCT || self.ak820);
+                    self.fixed = if f.len() >= 5 { Fixed::find(&f[0], &f[4]) } else { None };
+                    if let Some(board) = self.fixed {
+                        (self.product, self.map) = (Some(f[4].trim_end().to_string()), board.map());
+                        if board == Fixed::Viper {
+                            self.attempts = 0;
+                            return (Some(Keys::new()), self.begin(Step::Live));
+                        }
+                        return (None, self.begin(Step::Travel));
+                    }
                     // other M484 boards and firmware: HallJoy sends them nothing more, nor do we
                     if m484 && !self.na87 {
                         self.product = Some(format!("{} {}", f[4], f.get(5).map_or("", |v| v.trim_end())));
@@ -356,6 +469,15 @@ impl AnalogProtocol for AulaW669 {
                 if let Some(p) = decode_product(d) {
                     self.product = Some(p);
                     return (None, self.begin(Step::Travel));
+                }
+            }
+            Step::Travel if self.fixed.is_some() => {
+                if d.len() >= LEN && d[0] == ANALOG && d[4] >= 2 && d[5] == 0x04 {
+                    if d[6] > 40 || (d[6] != 40 && self.fixed != Some(Fixed::Nd75)) {
+                        return (None, self.begin(Step::Failed));
+                    }
+                    self.attempts = 0;
+                    return (Some(Keys::new()), self.begin(Step::Live));
                 }
             }
             // the NA87's scale must be 0-40
@@ -393,6 +515,28 @@ impl AnalogProtocol for AulaW669 {
                     }
                 }
             }
+            Step::Live if self.fixed == Some(Fixed::Viper) => {
+                if d.len() >= 5 + COLS * 2 && d[..3] == [0x23, 0, 0] && (1..=6).contains(&d[3]) && d[4] == 44 {
+                    for col in 0..COLS {
+                        let pos = (d[3] as usize - 1) * COLS + col;
+                        let raw = u16::from_be_bytes([d[5 + col * 2], d[6 + col * 2]]);
+                        if self.map[pos] == 0 {
+                            continue;
+                        }
+                        if let Some(v) = viper_depth(&mut self.ranges[pos].rest, raw) {
+                            self.matrix.set(pos, fixed_code(self.map[pos]), v);
+                        }
+                    }
+                    return (Some(self.matrix.keys()), Vec::new());
+                }
+            }
+            Step::Live if self.fixed.is_some() => {
+                let exact = self.fixed == Some(Fixed::Nd75) || (d.len() > 4 && d[1..5] == [0, 0, 0, 3]);
+                if let Some((pos, _)) = decode_event(d).filter(|_| exact && d[8] <= 40) {
+                    self.matrix.set(pos, fixed_code(self.map[pos]), d[8] as f64 / 40.0);
+                    return (Some(self.matrix.keys()), Vec::new());
+                }
+            }
             Step::Live if self.ak820 => {
                 // a raw row: 23 00 00 <row 1-6> 2C, then 22 big-endian values
                 if d.len() >= 5 + COLS * 2 && d[0] == 0x23 && d[1] == 0 && d[2] == 0 && (1..=6).contains(&d[3]) && d[4] == 44 {
@@ -426,8 +570,13 @@ impl AnalogProtocol for AulaW669 {
                 }
             }
             Step::Travel => {
-                if let Some((max, floor)) = decode_travel(d) {
+                if let Some((max, floor)) = decode_travel(d, self.win68()) {
                     (self.max, self.floor) = (max, floor);
+                    if let Some(p) = self.product.as_deref().filter(|p| is_physical(p)) {
+                        self.map = factory_map(p);
+                        self.attempts = 0;
+                        return (Some(Keys::new()), self.begin(Step::Live));
+                    }
                     return (None, self.begin(Step::Map));
                 }
             }
@@ -466,9 +615,16 @@ impl AnalogProtocol for AulaW669 {
             });
             return if stale { self.start() } else { Vec::new() };
         }
+        if self.step == Step::Live && matches!(self.fixed, Some(Fixed::Hz94 | Fixed::Viper)) && now - self.pinged >= 1.0 {
+            self.pinged = now; // HallJoy keeps asking these two who they are while they stream
+            return vec![request(INFO, &[])];
+        }
         match self.step {
             // no firmware name in time: carry on without it, as HallJoy does
-            Step::Identity if self.deadline.expired(now, IDENTITY_SECS) => self.begin(Step::Travel),
+            Step::Identity if self.deadline.expired(now, IDENTITY_SECS) => {
+                self.product = product_from_usb_name(&self.usb_name).map(str::to_string);
+                self.begin(Step::Travel)
+            }
             Step::Travel | Step::Map if self.deadline.expired(now, STEP_SECS) => self.start(),
             _ => Vec::new(),
         }
@@ -489,16 +645,16 @@ impl AnalogProtocol for AulaW669 {
     }
 
     fn event_driven(&self) -> bool {
-        self.step == Step::Live && !self.ak820
+        self.step == Step::Live && !self.ak820 && self.fixed != Some(Fixed::Viper)
     }
 
     fn stop(&mut self) -> Vec<Out> {
-        if self.step == Step::Live && self.ak820 {
+        if self.step == Step::Live && (self.ak820 || self.fixed == Some(Fixed::Viper)) {
             vec![request(0x23, &[])]
-        } else if self.step == Step::Live && self.na87 {
+        } else if self.step == Step::Live && (self.na87 || self.fixed.is_some()) {
             vec![request(ANALOG, &[(5, 0x18), (6, 0x03)])]
         } else if self.step == Step::Live {
-            vec![request(ANALOG, &[(6, 0x03)])]
+            vec![request(ANALOG, &[(5, self.control()), (6, 0x03)])]
         } else {
             Vec::new()
         }
@@ -508,21 +664,30 @@ impl AnalogProtocol for AulaW669 {
 /// The factory key matrix for a firmware product name (row-major 6x22 sensor positions -> HID
 /// usage; Fn is 0xFA). Unknown names get an empty map: only explicit key-map records count.
 pub fn factory_map(product: &str) -> Map {
-    let p: String = product.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_uppercase();
-    match p.as_str() {
+    match normalize(product).as_str() {
         "SI2825HEARGB" | "SI2825KRT12HEARGB" | "SI2825KR-AHEARGB" | "SI2825KZHEARGB" => win60(),
         "SI2828HEARGB" | "SI2828KZHEARGB" => win68(),
         "SI2851UKKZHEARGB" => kp_te153_uk(),
         "7272BRHEXYXK673JCARGB" => k673_br(),
         "7272UKHEXYXBJCARGB" => k673_uk(),
         "7272USHEXYXK673JCARGB" => k673_us(),
-        "7153USHEXYXCPARGB" => K617_US,
+        "7153USHEXYXCPARGB" | "7153USHEXYXACPARGB" | "7153USHEXYXX6GTCPARGB" | "7153USHEDC546CPARGB"
+        | "7153USHEXYXJCARGB" => K617_US,
+        "7153UKHEXYXCPARGB" => k617_uk(),
+        "7555BRHEXYXCPARGB" => K556_BR,
+        "7295USHEXYXJCARGB" => K552_US,
+        "7295UKHEXYXK552JCARGB" | "7295UKHEXYXXK552JCARGB" => K552_UK,
+        "7295BRHEXYXK552JCARGB" => k552_br(),
         "7153BRHEXYXCPARGB" => K617_BR,
         "7431USHEXYXK686JCARGB" => K686_US,
         "7431BRHEXYXJCARGB" => K686_BR,
         "7431UKHEXYXBJCARGB" => K686_UK,
         _ => [0; SLOTS],
     }
+}
+
+fn normalize(product: &str) -> String {
+    product.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_uppercase()
 }
 
 fn win60() -> Map {
@@ -594,6 +759,25 @@ fn k673_us() -> Map {
     m
 }
 
+/// The ABNT2 board without its extra key by Right Shift.
+fn k617_uk() -> Map {
+    let mut m = K617_BR;
+    m[100] = 0;
+    m
+}
+
+fn k552_br() -> Map {
+    let mut m = K552_UK;
+    m[100] = 0x87;
+    m
+}
+
+#[rustfmt::skip]
+const K552_US: Map = [41,0,58,59,60,61,0,62,63,64,65,66,67,68,69,70,71,72,0,0,0,0,53,30,31,32,33,34,35,36,37,38,39,45,46,0,42,73,74,75,0,0,0,0,43,20,26,8,21,23,28,24,12,18,19,47,48,0,49,76,77,78,0,0,0,0,57,0,4,22,7,9,10,11,13,14,15,51,52,0,40,0,0,0,0,0,0,0,225,0,29,27,6,25,5,17,16,54,55,56,0,0,229,0,82,0,0,0,0,0,224,227,226,0,0,0,44,0,0,0,230,250,101,228,0,80,81,79,0,0,0,0];
+#[rustfmt::skip]
+const K552_UK: Map = [41,0,58,59,60,61,0,62,63,64,65,66,67,68,69,70,71,72,0,0,0,0,53,30,31,32,33,34,35,36,37,38,39,45,46,0,42,73,74,75,0,0,0,0,43,20,26,8,21,23,28,24,12,18,19,47,48,0,0,76,77,78,0,0,0,0,57,0,4,22,7,9,10,11,13,14,15,51,52,50,40,0,0,0,0,0,0,0,225,100,29,27,6,25,5,17,16,54,55,56,0,0,229,0,82,0,0,0,0,0,224,227,226,0,0,0,44,0,0,0,230,250,101,228,0,80,81,79,0,0,0,0];
+#[rustfmt::skip]
+const K556_BR: Map = [41,0,58,59,60,61,0,62,63,64,65,66,67,68,69,70,71,72,0,0,0,0,53,30,31,32,33,34,35,36,37,38,39,45,46,0,42,73,74,75,83,84,85,86,43,20,26,8,21,23,28,24,12,18,19,47,48,0,0,76,77,78,95,96,97,87,57,0,4,22,7,9,10,11,13,14,15,51,52,50,40,0,0,0,92,93,94,0,225,100,29,27,6,25,5,17,16,54,55,56,135,0,229,0,82,0,89,90,91,88,224,227,226,0,0,0,44,0,0,0,230,250,101,228,0,80,81,79,98,0,99,0];
 #[rustfmt::skip]
 const K617_US: Map = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41,30,31,32,33,34,35,36,37,38,39,45,46,0,42,0,0,0,0,0,0,0,43,20,26,8,21,23,28,24,12,18,19,47,48,0,49,0,0,0,0,0,0,0,57,0,4,22,7,9,10,11,13,14,15,51,52,0,40,0,0,0,0,0,0,0,225,0,29,27,6,25,5,17,16,54,55,56,229,0,0,0,0,0,0,0,0,0,224,227,226,0,0,0,44,0,0,230,250,101,228,0,0,0,0,0,0,0,0,0];
 #[rustfmt::skip]
@@ -608,6 +792,44 @@ const K686_UK: Map = [41,0,58,59,60,61,62,63,64,65,66,67,68,69,76,73,75,78,0,0,0
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn m484_boards_read_at_their_factory_positions() {
+        let info = |text: &str| {
+            let mut d = vec![0u8; LEN];
+            (d[0], d[4]) = (INFO, 5 + text.len() as u8);
+            d[5..5 + text.len()].copy_from_slice(text.as_bytes());
+            d
+        };
+        let mut scale = vec![0u8; LEN];
+        (scale[0], scale[4], scale[5], scale[6]) = (ANALOG, 2, 4, 40);
+        for (name, a) in [("X86HERGB", 68), ("7187_AUSXHERGB", 68)] {
+            let mut p = AulaW669::default();
+            p.start();
+            p.input(ID, &info(&format!("M484,a,b,c,{name},V1")));
+            let (_, outs) = p.input(ID, &scale);
+            assert_eq!(outs.last().unwrap().data[5], 2, "{name}");
+            let mut d = vec![0u8; LEN];
+            (d[0], d[4], d[5], d[6], d[7], d[8]) = (ANALOG, 3, 1, (a / COLS) as u8, (a % COLS) as u8, 20);
+            assert_eq!(p.input(ID, &d).0.unwrap(), Keys::from([(4, 0.5)]), "{name}");
+            assert_eq!(p.identity().as_deref(), Some(name));
+        }
+        let mut p = AulaW669::default();
+        p.start();
+        let (_, outs) = p.input(ID, &info("M484,a,b,c,GK8163HERGB,V1"));
+        assert_eq!(outs[1].data[0], 0x23);
+        let row = |v: u16| {
+            let mut d = vec![0u8; LEN];
+            (d[0], d[3], d[4]) = (0x23, 4, 44);
+            (0..COLS).for_each(|c| d[5 + 2 * c..7 + 2 * c].copy_from_slice(&(350u16 << 3).to_be_bytes()));
+            d[9..11].copy_from_slice(&(v << 3).to_be_bytes()); // column 2, A
+            d
+        };
+        assert!(p.input(ID, &row(350)).0.unwrap().is_empty());
+        // (350 - 150) / 40 * 200 = 1000, and 6 a unit
+        assert_eq!(p.input(ID, &row(250)).0.unwrap(), Keys::from([(4, 0.6)]));
+        assert_eq!(p.stop()[0].data[0], 0x23);
+    }
 
     /// A reply as the keyboard sends it, without the report ID: `at` uses HallJoy's indices.
     fn reply(at: &[(usize, u8)]) -> Vec<u8> {
@@ -783,6 +1005,34 @@ mod tests {
         p.input(1, &m484_info("SG8994HERGB", "V1.14.0"));
         assert!(!p.ak820 && !p.na87);
         assert!(p.problem().unwrap().contains("V1.14.0"));
+    }
+
+    #[test]
+    fn win68_by_usb_name_reads_physical_positions() {
+        let usb = crate::protocols::UsbInfo { product: "WIN 68 HE".into(), ..Default::default() };
+        let mut p = AulaW669::new(&usb);
+        p.start();
+        p.tick(0.0);
+        let out = p.tick(0.5); // no identity reply
+        assert_eq!(p.identity().as_deref(), Some("SI2828HEARGB"));
+        assert_eq!((out[0].data[4], out[0].data[5]), (0x18, 0x04));
+        // a short length byte is fine here; no key map is asked for
+        let (keys, out) = p.input(1, &reply(&[(1, ANALOG), (5, 3), (6, 0x04), (7, 0x54), (10, 0x01)]));
+        assert_eq!((keys, p.step), (Some(Keys::new()), Step::Live));
+        assert_eq!(out[0].data[5], 0x02);
+        // A at row 3, column 2
+        let keys = p.input(1, &reply(&[(1, ANALOG), (5, 3), (6, 1), (7, 3), (8, 2), (9, 170)])).0.unwrap();
+        assert_eq!(keys[&0x04], 0.5);
+        assert_eq!(p.stop()[0].data[4..6], [0x18, 0x03]);
+    }
+
+    #[test]
+    fn redragon_maps() {
+        for (p, n) in [("7295USHEXYXJCARGB", 87), ("7295UKHEXYXK552JCARGB", 88), ("7295BRHEXYXK552JCARGB", 89),
+                       ("7555BRHEXYXCPARGB", 106), ("7153UKHEXYXCPARGB", 62), ("7153BRHEXYXCPARGB", 63)] {
+            assert_eq!(factory_map(p).iter().filter(|&&h| h != 0).count(), n, "{p}");
+        }
+        assert!(is_physical("7153USHEXYXCPARGB") && !is_physical("7295USHEXYXJCARGB") && !is_physical("7153SOMETHING"));
     }
 
     #[test]

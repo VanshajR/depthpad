@@ -42,6 +42,18 @@
       "usage": "0001"
     },
     {
+      "vid": "1CA4",
+      "pid": "0101",
+      "usage_page": "FFA0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1C4F",
+      "pid": "EE88",
+      "usage_page": "FFA0",
+      "usage": "0001"
+    },
+    {
       "vid": "1C4F",
       "pid": "EE88",
       "usage_page": "FFA0",
@@ -62,6 +74,12 @@
     {
       "vid": "1CA2",
       "pid": "0406",
+      "usage_page": "FFA0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA3",
+      "pid": "0701",
       "usage_page": "FFA0",
       "usage": "0001"
     },

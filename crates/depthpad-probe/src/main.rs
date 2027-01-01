@@ -17,7 +17,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use depthpad_core::device::{self, Model, UsbMatch};
 use depthpad_core::platform::drivers::{self, Connected, StreamSink, StreamState};
-use depthpad_core::platform::hid::{input_report_ids, HidCollection};
+use depthpad_core::platform::hid::{accepts, input_report_ids, HidCollection};
 use depthpad_core::platform::rawinput::DeviceKeys;
 use depthpad_core::protocols::Sample;
 use parking_lot::Mutex;
@@ -313,7 +313,7 @@ fn main() {
         if collections.iter().any(|c| c.path == path) {
             continue;
         }
-        if let Some(m) = device::models().iter().find(|m| m.matches(vid, pid, d.usage_page(), d.usage())) {
+        if let Some(m) = device::model_for_usb(vid, pid, d.usage_page(), d.usage(), |u| accepts(u, &path, d.interface_number())) {
             supported = Some(m);
         }
         let descriptor = api.open_path(d.path()).ok().and_then(|h| {
@@ -343,7 +343,7 @@ fn main() {
     // key events from this keyboard only, during steps
     let sink: Sink = Arc::new(Mutex::new(None));
     let mut model: Model = device::fallback().clone();
-    model.usb = vec![UsbMatch { vid: Some(vid), pid: Some(pid), usage_page: None, usage: None, report_id: None }];
+    model.usb = vec![UsbMatch { vid: Some(vid), pid: Some(pid), usage_page: None, usage: None, report_id: None, interface: None, report_len: None }];
     let model: &'static Model = Box::leak(Box::new(model));
     let ks = sink.clone();
     let mut keys = DeviceKeys::start(

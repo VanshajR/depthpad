@@ -68,6 +68,23 @@ def units(keys):
                 e += abs(f - round(f))
         return e
     pitch = min((unit_w + g / 20 for g in range(0, 300)), key=err)
+    xs = sorted(k["px"][0] for k in keys if k["hid"] in range(30, 40))  # 1 to 0
+    if len(xs) == 10 and (xs[-1] - xs[0]) / 9 < unit_w:
+        # traced from a photo: the keys touch, and sit a pixel or three off their row
+        pitch = (xs[-1] - xs[0]) / 9
+        tops = []
+        for k in sorted(keys, key=lambda k: k["px"][1]):
+            if not tops or k["px"][1] - tops[-1] > 6:
+                tops.append(k["px"][1])
+        for k in keys:
+            row = max(i for i, t in enumerate(tops) if t <= k["px"][1])
+            k["px"][1] = (row + 0.25 if row else 0) * pitch  # a quarter key below the F-row
+            x = k["px"][0] / pitch
+            x = int(x) + 0.5 if x > 16 else round(x * 4) / 4  # the numpad's columns line up
+            k["px"][0] = x * pitch
+            right = round((k["px"][0] + k["px"][2]) / pitch * 4) / 4 * pitch
+            k["px"][2] = right - k["px"][0] - (pitch - unit_w)
+            k["px"][3] = round(k["px"][3] / pitch * 4) / 4 * pitch - (pitch - unit_w)
     gap = pitch - unit_w
     def q(v, offset=0.0):
         u = v / pitch - offset

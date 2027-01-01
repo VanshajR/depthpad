@@ -16,6 +16,8 @@ pub struct Model {
     pub pids: &'static [u16],
     /// 0: read the scale from the keyboard.
     pub fixed_max: u16,
+    /// The scale when the keyboard doesn't answer 02 96 24 (0: give up).
+    pub fallback_max: u16,
     /// Travel at or under this counts as released.
     pub deadzone: u16,
     /// Send 03 96 19 after connecting (Hex80 only).
@@ -182,6 +184,10 @@ impl AnalogProtocol for Hex80 {
         }
         self.failures += 1;
         if self.failures >= FAILURES {
+            if let (Step::Scale, Some(max)) = (self.step, self.model.map(|m| m.fallback_max).filter(|&m| m != 0)) {
+                (self.max, self.failures) = (max, 0);
+                return self.begin_polling();
+            }
             return self.start();
         }
         self.ask(self.step) // ask again
@@ -261,6 +267,19 @@ mod tests {
         assert!(p.input(0, &chunk(8, &[0, 0, 0, 0])).1.is_empty());
         p.tick(0.0);
         assert_eq!(p.tick(0.2)[0].data[6], 0); // asked again for slot 0
+    }
+
+    #[test]
+    fn rs6_v2_has_a_fallback_scale() {
+        let mut p = Hex80::new(0x1330);
+        p.start();
+        let mut t = 0.0;
+        while p.step == Step::Scale && t < 5.0 {
+            p.tick(t);
+            t += 0.06;
+        }
+        assert_eq!((p.step, p.max), (Step::Poll(0), 3300));
+        assert_eq!(find(0x12A0).unwrap().product, "ATK-RS8AIR");
     }
 
     #[test]

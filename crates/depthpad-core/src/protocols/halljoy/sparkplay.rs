@@ -1,5 +1,5 @@
 //! AULA WIN 60 HE MAX/PRO, WIN 68 HE PRO/MAX, HERO 68 HE PRO and GravaStar Mercury V75 / Pro /
-//! Lite (SparkPlayJoy firmware, 6x21 key matrix), from HallJoy's `aula_win60he_protocol.cpp`,
+//! Lite, Dark Project ALU87B (SparkPlayJoy firmware, 6x21 key matrix), from HallJoy's `aula_win60he_protocol.cpp`,
 //! `aula_win60he_client.cpp` and `sparkplayjoy_layout.h`; and IROK MG75 Pro / NA87 Pro / ND63,
 //! WLMOUSE Ying75, IYX MU68 Pro and CAROTMAS Mercury68 (JingTai firmware, the same frames), from
 //! `mg75_pro_protocol.h`, `mg75_pro_backend.cpp`, `wlmouse_ying75_protocol.h` and
@@ -10,6 +10,9 @@
 //! three reports. Setup: 0x01 sync gives the board number, 0x00/0x25 the travel range (µm),
 //! 0x2B the factory key of every matrix position, two rows at a time. Depth is then polled:
 //! 0x12/0x02 with half 1 (rows 0-2) or 2 (rows 3-5) returns each key's travel in µm.
+//!
+//! The IPI Cloud98 (HallJoy's `cloud98.rs`) is the same with a fixed 3.5 mm range, known by its
+//! USB product name; its USB IDs are shared, so its matrix always comes from the keyboard.
 //!
 //! JingTai boards are known by USB ID and product name instead, with a fixed travel range and a
 //! known key matrix (checked against the 0x2B rows where the maker's own client reads them).
@@ -63,6 +66,11 @@ const TRAVEL: u8 = 0x02;
 const REPLY_SECS: f64 = 1.0;
 const ATTEMPTS: u32 = 3;
 
+/// Its sync reply has no version text.
+const ALU87B: u32 = 0x0204_0101;
+const CLOUD98: &str = "CLOUD98-1C4F-EE88";
+const CLOUD98_RANGE_UM: u16 = 3500;
+
 /// The USB IDs and board numbers HallJoy admits.
 pub const KNOWN: &[(u16, u16, u32)] = &[
     (0x1CA2, 0x1902, 0x0A02_1902), // AULA WIN 60 HE MAX / PRO
@@ -70,6 +78,7 @@ pub const KNOWN: &[(u16, u16, u32)] = &[
     (0x1CA5, 0x0409, 0x0605_0409), // AULA HERO 68 HE PRO
     (0x1CA5, 0x2201, 0x1605_2201), // GravaStar Mercury V75
     (0x1CA5, 0x2202, 0x1605_2202), // GravaStar Mercury V75 Pro
+    (0x1CA4, 0x0101, ALU87B),      // Dark Project ALU87B Gamma
     (0x1CA2, 0x2201, 0x2E02_2201), // GravaStar Mercury V75 Lite
 ];
 
@@ -107,6 +116,7 @@ pub struct SparkPlay {
     vid: u16,
     pid: u16,
     jingtai: Option<&'static JingTai>,
+    cloud98: bool,
     step: Step,
     sent_at: Option<f64>,
     now: f64,
@@ -126,6 +136,7 @@ pub struct SparkPlay {
 impl SparkPlay {
     pub fn new(usb: &UsbInfo) -> Self {
         Self {
+            cloud98: (usb.vendor_id, usb.product_id) == (0x1C4F, 0xEE88) && usb.product.trim().eq_ignore_ascii_case("CLOUD98 Keyboard"),
             vid: usb.vendor_id, pid: usb.product_id, jingtai: find_jingtai(usb), step: Step::Sync, sent_at: None, now: 0.0, attempts: 0, buf: Vec::new(), cmd: 0, board: 0,
             max_um: 0, map: [0; ROWS * COLS], codes: [0; ROWS * COLS], matrix: Matrix::default(), reason: None,
         }
@@ -210,7 +221,14 @@ impl AnalogProtocol for SparkPlay {
     fn input(&mut self, _id: u8, d: &[u8]) -> (Option<Keys>, Vec<Out>) {
         let Some(p) = self.collect(d) else { return (None, Vec::new()) };
         let outs = match self.step {
-            Step::Sync if p.len() == 60 && p[0] == 0 && p[26..31] == *b"App V" => {
+            Step::Sync if self.cloud98 && !p.is_empty() && p[0] == 0 => {
+                if p.get(7) == Some(&0xFF) {
+                    return (None, self.fail("the keyboard refused analog access"));
+                }
+                self.max_um = CLOUD98_RANGE_UM;
+                self.ask(Step::Keys(0))
+            }
+            Step::Sync if p.len() == 60 && p[0] == 0 && (p[26..31] == *b"App V" || p[1..5] == ALU87B.to_le_bytes()) => {
                 self.board = u32::from_le_bytes([p[1], p[2], p[3], p[4]]);
                 let expected = KNOWN.iter().find(|k| (k.0, k.1) == (self.vid, self.pid)).map(|k| k.2);
                 if expected.is_some_and(|b| b != self.board) {
@@ -281,6 +299,7 @@ impl AnalogProtocol for SparkPlay {
 
     fn identity(&self) -> Option<String> {
         match self.jingtai {
+            None if self.cloud98 => Some(CLOUD98.to_string()),
             Some(j) => Some(j.identity.to_string()),
             None => (self.board != 0).then(|| format!("{:08X}", self.board)),
         }
@@ -392,6 +411,36 @@ mod tests {
         t2[1] = TRAVEL;
         let (keys, _) = feed(&mut p, reply(MATRIX, &t2));
         assert_eq!(keys.unwrap()[&0x1A], 0.5);
+    }
+
+    #[test]
+    fn cloud98_session() {
+        let usb = UsbInfo { vendor_id: 0x1C4F, product_id: 0xEE88, product: "CLOUD98 Keyboard ".into(), ..Default::default() };
+        let mut p = SparkPlay::new(&usb);
+        assert_eq!(p.start()[0].data[2], SYNC);
+        assert_eq!(p.identity().as_deref(), Some(CLOUD98));
+        let (_, outs) = feed(&mut p, reply(SYNC, &[0, 3, 3, 2, 0x12, 1, 0, 0, 0]));
+        assert_eq!(outs[0].data[2], DEFAULT_KEYS);
+        for r in [0u8, 2, 4] {
+            let mut k = vec![0u8; 45];
+            (k[1], k[23]) = (r, r + 1);
+            k[2 + 1] = 0x16 + r; // S, U, ... in column 1 of rows 0, 2 and 4
+            feed(&mut p, reply(DEFAULT_KEYS, &k));
+        }
+        let travel = |pos: Option<usize>| {
+            let mut t = vec![0u8; 128];
+            t[1] = TRAVEL;
+            if let Some(i) = pos {
+                t[2 + 2 * i..4 + 2 * i].copy_from_slice(&1750u16.to_le_bytes());
+            }
+            reply(MATRIX, &t)
+        };
+        feed(&mut p, travel(Some(1)));
+        let (keys, _) = feed(&mut p, travel(Some(COLS + 1))); // row 4 is in the second half
+        assert_eq!(keys.unwrap(), Keys::from([(0x16, 0.5), (0x1A, 0.5)]));
+        // the USB ID alone isn't enough
+        let other = SparkPlay::new(&UsbInfo { product: "USB Keyboard".into(), ..usb });
+        assert!(!other.cloud98);
     }
 
     #[test]

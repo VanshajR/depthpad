@@ -10,6 +10,18 @@
       "pid": "1610",
       "usage_page": "FFC0",
       "usage": "0001"
+    },
+    {
+      "vid": "1038",
+      "pid": "1614",
+      "usage_page": "FFC0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1038",
+      "pid": "1640",
+      "usage_page": "FFC0",
+      "usage": "0001"
     }
   ],
   "travel_mm": 4.0,

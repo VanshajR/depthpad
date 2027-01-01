@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use super::{Connected, Session, StreamSink, StreamState, StreamStatus};
 use crate::device::Model;
-use crate::platform::hid::{input_report_ids, HidCollection};
+use crate::platform::hid::{accepts, HidCollection};
 use crate::platform::now;
 use crate::protocols::analog::{AnalogProtocol, Keys, Out, OutKind};
 use crate::protocols::{analog_protocol, UsbInfo};
@@ -57,10 +57,8 @@ fn find(model: &Model) -> io::Result<(String, UsbInfo)> {
     for d in api.device_list() {
         let Some(m) = model.usb_match(d.vendor_id(), d.product_id(), d.usage_page(), d.usage()) else { continue };
         let path = d.path().to_string_lossy().into_owned();
-        if let Some(id) = m.report_id {
-            if !input_report_ids(&path).contains(&id) {
-                continue;
-            }
+        if !accepts(m, &path, d.interface_number()) {
+            continue;
         }
         let product = d.product_string().unwrap_or("").trim().to_string();
         return Ok((path, UsbInfo { vendor_id: d.vendor_id(), product_id: d.product_id(), usage_page: d.usage_page(), product }));

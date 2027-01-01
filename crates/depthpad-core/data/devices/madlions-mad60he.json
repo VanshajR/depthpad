@@ -13,6 +13,12 @@
     },
     {
       "vid": "373B",
+      "pid": "1054",
+      "usage_page": "FF60",
+      "usage": "0061"
+    },
+    {
+      "vid": "373B",
       "pid": "1055",
       "usage_page": "FF60",
       "usage": "0061"

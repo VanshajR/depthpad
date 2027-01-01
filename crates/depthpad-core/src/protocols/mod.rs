@@ -4,6 +4,7 @@
 pub mod analog;
 pub mod analogsense;
 pub mod analogsense_tables;
+mod drunkdeer_tables;
 pub mod halljoy;
 pub mod sonix_ajazz;
 

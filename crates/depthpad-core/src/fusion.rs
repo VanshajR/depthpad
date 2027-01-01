@@ -218,6 +218,18 @@ mod tests {
     }
 
     #[test]
+    fn held_depth_survives_a_quiet_stream() {
+        // BK-X68: the stream may pause while a key is held still; its key-up still releases it
+        let w = 34u8;
+        let mut f = Fusion::default();
+        f.on_stream(w, 170, 34, 0.0);
+        f.on_digital(w, true, 0.0);
+        assert_eq!(f.depth(w, 10.0), 0.5);
+        f.on_digital(w, false, 10.0);
+        assert_eq!(f.depth(w, 10.2), 0.0);
+    }
+
+    #[test]
     fn measured_only() {
         let (w, d) = (34u8, 51u8);
         let mut f = Fusion { measured_only: true, ..Fusion::default() };

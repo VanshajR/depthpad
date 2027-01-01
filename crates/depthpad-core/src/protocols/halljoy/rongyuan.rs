@@ -8,11 +8,13 @@
 //! of two ways to read depth, by board:
 //! - stream: 0xE6 gives the travel units, 0x1B 1 starts per-key events (32-byte input reports,
 //!   ID 5, from the input collection FFFF:0001), 0x1B 0 stops them;
-//! - Attack Shark: 0xE5 polls a page of 32 key travels at a time (no stream on these).
+//! - Attack Shark: 0xE5 polls a page of 32 key travels at a time (no stream on these);
+//! - snapshot (MonsGeek M1 V5 HE, Akko MOD68 HE and a few more): the same pages, with 0xE6's
+//!   units. Until a page is ready the keyboard echoes the request, so it is only read again.
 
 use super::{le16, Matrix};
 use crate::protocols::analog::{AnalogProtocol, Keys, Out};
-use crate::protocols::halljoy::rongyuan_tables::{ALIASES, BOARDS, SHARK};
+use crate::protocols::halljoy::rongyuan_tables::{ALIASES, BOARDS, SHARK, SNAPSHOT};
 
 pub struct Board {
     pub board: u32,
@@ -34,6 +36,11 @@ fn code(keys: &[(u8, u16)], slot: u8) -> u16 {
 pub fn find(board: u32, vid: u16, pid: u16) -> Option<&'static Board> {
     let (vid, pid, board) = ALIASES.iter().find(|a| a.0 == (board, vid, pid)).map_or((vid, pid, board), |a| a.1);
     BOARDS.iter().find(|b| b.board == board && b.vid == vid && b.pid == pid)
+}
+
+/// A board read by polled pages with the keyboard's own travel units.
+pub fn find_snapshot(board: u32, vid: u16, pid: u16) -> Option<&'static Board> {
+    SNAPSHOT.iter().find(|b| b.board == board && b.vid == vid && b.pid == pid)
 }
 
 /// An Attack Shark board: (board, pid, Fn slot, keys). HallJoy admits the R68 HE (3650) on 5029
@@ -93,6 +100,41 @@ pub fn units(version: u16, features: Option<&[u8]>, required: bool) -> u32 {
     version_units(version)
 }
 
+/// `units` with the exceptions HallJoy found in the makers' drivers.
+pub fn board_units(b: &Board, version: u16, features: Option<&[u8]>) -> u32 {
+    let features = features.filter(|f| f.len() > 2 && f[0] == 0xE6 && f[1] == 0xAA);
+    match (b.vid, b.pid, b.board) {
+        // URX Core 75HE: only old firmware may go without the reply
+        (0x39AB, 0x9016, 4175 | 4248 | 4325) if features.is_none() => if version != 0 && version < 0x300 { 10 } else { 0 },
+        // Akko 5075 V3 HE, MonsGeek M1 V5 TMR (UK): always by version
+        (0x3151, 0x502F, 2807) | (0x3151, 0x5030, 2536) => units(version, None, false),
+        // Akko v4 boards (the M1 V5 TMR on the same IDs follows the usual rule)
+        (0x38EE, 0x0001, n) if n != 4158 && features.is_none() => 100,
+        // Keydous NJ98-CP V4S TMR, GamaKay TK75 TMR: 0.01 mm on firmware 5 too
+        (0x3151, 0x5030, 3793 | 4226) if features.is_none() => match version {
+            0 | 0xFFFF => 0,
+            v if v >= 0x300 => 100,
+            _ => 10,
+        },
+        _ => units(version, features, b.precision_enum),
+    }
+}
+
+/// A snapshot page, or None when a key's travel is implausible (not a page of depths).
+pub fn decode_snapshot(d: &[u8], page: u8, board: &Board, units: u32) -> Option<[u16; 32]> {
+    if d.len() < 64 {
+        return None;
+    }
+    let mut v = [0u16; 32];
+    for (i, x) in v.iter_mut().enumerate() {
+        *x = le16(d, 2 * i);
+        if *x as u32 > 6 * units && code(board.keys, page * 32 + i as u8) != 0 {
+            return None;
+        }
+    }
+    Some(v)
+}
+
 /// Which 32-slot page to poll next (HallJoy's schedule: mostly page 0, where WASD is).
 pub fn shark_page(cycle: u32, fn_page: u8, fourth: bool) -> u8 {
     let other = if fn_page == 1 { 2 } else { 1 };
@@ -123,6 +165,7 @@ pub fn decode_page(d: &[u8]) -> Option<[u16; 32]> {
 #[derive(Clone, Copy)]
 enum Mode {
     Stream(&'static Board),
+    Snapshot(&'static Board),
     Shark { board: u32, fn_page: u8, fourth: bool, keys: &'static [(u8, u16)] },
 }
 
@@ -150,13 +193,15 @@ pub struct RongYuan {
     cycle: u32,
     page: Option<u8>,
     discard: u32,
+    // snapshot polling: the page asked for, until it arrives
+    pending: Option<u8>,
 }
 
 impl RongYuan {
     pub fn new(vid: u16, pid: u16) -> Self {
         Self {
             vid, pid, step: Step::Board, tries: 0, attempts: 0, board_number: 0, mode: None, version: 0, units: 0,
-            matrix: Matrix::default(), cycle: 0, page: None, discard: 0,
+            matrix: Matrix::default(), cycle: 0, page: None, discard: 0, pending: None,
         }
     }
 
@@ -172,7 +217,7 @@ impl RongYuan {
 
     fn after_radio(&mut self) -> Vec<Out> {
         match self.mode {
-            Some(Mode::Stream(_)) => self.ask(Step::Units, 0xE6),
+            Some(Mode::Stream(_) | Mode::Snapshot(_)) => self.ask(Step::Units, 0xE6),
             _ => {
                 self.units = version_units(self.version);
                 self.go_live(Vec::new())
@@ -181,11 +226,18 @@ impl RongYuan {
     }
 
     fn after_units(&mut self, features: Option<&[u8]>) -> Vec<Out> {
-        let Some(Mode::Stream(board)) = self.mode else { return Vec::new() };
-        self.units = units(self.version, features, board.precision_enum);
+        self.units = match self.mode {
+            Some(Mode::Stream(b)) => board_units(b, self.version, features),
+            Some(Mode::Snapshot(_)) if features.is_none() => version_units(self.version),
+            Some(Mode::Snapshot(_)) => units(self.version, features, false),
+            _ => return Vec::new(),
+        };
         if self.units == 0 {
             self.step = Step::Failed;
             return Vec::new();
+        }
+        if matches!(self.mode, Some(Mode::Snapshot(_))) {
+            return self.go_live(Vec::new()); // polled from `tick`
         }
         self.go_live(vec![Out::pause(GAP_MS), Out::feature(0, 64, &request(0x1B, 1, 0, 0))])
     }
@@ -194,6 +246,26 @@ impl RongYuan {
         self.step = Step::Live;
         self.attempts = 0;
         outs
+    }
+
+    /// A reply while polling a snapshot board.
+    fn snapshot_page(&mut self, board: &Board, d: &[u8]) -> (Option<Keys>, Vec<Out>) {
+        let Some(page) = self.pending else { return (None, Vec::new()) };
+        if d.len() >= 8 && d[..8] == request(0xE5, 0xFE, 1, page)[..8] {
+            // not ready: asking again would restart it, so only read again (in a later tick after
+            // a while, to keep the driver responsive)
+            self.tries += 1;
+            let more = self.tries % TRIES != 0;
+            return (None, if more { vec![Out::pause(POLL_GAP_MS), Out::get_feature(0, 64)] } else { Vec::new() });
+        }
+        self.pending = None;
+        let Some(v) = decode_snapshot(d, page, board, self.units) else { return (None, Vec::new()) };
+        for (i, raw) in v.iter().enumerate() {
+            let slot = page * 32 + i as u8;
+            let depth = *raw as f64 * 1000.0 / (self.units as f64 * board.range_um as f64);
+            self.matrix.set(slot as usize, code(board.keys, slot), depth);
+        }
+        (Some(self.matrix.keys()), Vec::new())
     }
 
     fn shark(&self) -> Option<(u8, bool, &'static [(u8, u16)])> {
@@ -207,6 +279,7 @@ impl RongYuan {
 impl AnalogProtocol for RongYuan {
     fn start(&mut self) -> Vec<Out> {
         self.matrix.clear();
+        self.pending = None;
         self.attempts += 1;
         if self.attempts > ATTEMPTS {
             self.step = Step::Failed;
@@ -218,7 +291,9 @@ impl AnalogProtocol for RongYuan {
     fn input(&mut self, id: u8, d: &[u8]) -> (Option<Keys>, Vec<Out>) {
         // key travel: 1B, raw travel (LE), slot; other ID 5 reports are notifications
         let Some(Mode::Stream(board)) = self.mode else { return (None, Vec::new()) };
-        if self.step != Step::Live || id != 5 || d.len() < 31 || d[0] != 0x1B || d[3] >= 128 {
+        // the JEDEL KL166 sends these at other lengths
+        let min_len = if (board.board, board.pid) == (2729, 0x502C) { 4 } else { 31 };
+        if self.step != Step::Live || id != 5 || d.len() < min_len || d[0] != 0x1B || d[3] >= 128 {
             return (None, Vec::new());
         }
         let raw = le16(d, 1) as u32;
@@ -239,7 +314,9 @@ impl AnalogProtocol for RongYuan {
             Step::Board if d.len() >= 9 && d[0] == 0x8F => {
                 self.board_number = u32::from_le_bytes([d[1], d[2], d[3], d[4]]);
                 self.version = le16(d, 7);
-                self.mode = find(self.board_number, self.vid, self.pid).map(Mode::Stream).or_else(|| {
+                let (n, vid, pid) = (self.board_number, self.vid, self.pid);
+                let snapshot = find_snapshot(n, vid, pid).map(Mode::Snapshot);
+                self.mode = snapshot.or_else(|| find(n, vid, pid).map(Mode::Stream)).or_else(|| {
                     find_shark(self.board_number, self.vid, self.pid).map(|s| Mode::Shark {
                         board: s.0,
                         fn_page: s.2 / 32,
@@ -247,11 +324,13 @@ impl AnalogProtocol for RongYuan {
                         keys: s.3,
                     })
                 });
-                if self.mode.is_none() {
-                    self.step = Step::Failed;
-                    Vec::new()
-                } else {
-                    self.ask(Step::Radio, 0x80)
+                match self.mode {
+                    None => {
+                        self.step = Step::Failed;
+                        Vec::new()
+                    }
+                    Some(Mode::Snapshot(_)) => self.ask(Step::Units, 0xE6),
+                    Some(_) => self.ask(Step::Radio, 0x80),
                 }
             }
             // the reply isn't built yet: read again, then start over
@@ -267,6 +346,9 @@ impl AnalogProtocol for RongYuan {
             Step::Units if d.len() >= 3 && d[0] == 0xE6 && d[1] == 0xAA => self.after_units(Some(d)),
             Step::Units => retry_or(self, |s| s.after_units(None)),
             Step::Live => {
+                if let Some(Mode::Snapshot(board)) = self.mode {
+                    return self.snapshot_page(board, d);
+                }
                 if let (Some((_, _, keys)), Some(page)) = (self.shark(), self.page) {
                     if self.discard > 0 {
                         self.discard -= 1;
@@ -283,11 +365,23 @@ impl AnalogProtocol for RongYuan {
             }
             Step::Failed => Vec::new(),
         };
-        let ready = self.step == Step::Live && self.shark().is_none();
+        let ready = self.step == Step::Live && matches!(self.mode, Some(Mode::Stream(_)));
         (if ready { Some(Keys::new()) } else { None }, outs)
     }
 
     fn tick(&mut self, _now: f64) -> Vec<Out> {
+        if let (Step::Live, Some(Mode::Snapshot(board))) = (self.step, self.mode) {
+            let read = [Out::pause(POLL_GAP_MS), Out::get_feature(0, 64)];
+            if self.pending.is_some() {
+                return read.to_vec();
+            }
+            let pages = board.keys.iter().map(|k| k.0 / 32).max().unwrap_or(0) + 1;
+            let page = self.page.map_or(0, |p| (p + 1) % pages);
+            (self.page, self.pending, self.tries) = (Some(page), Some(page), 0);
+            let mut outs = vec![Out::feature(0, 64, &request(0xE5, 0xFE, 1, page))];
+            outs.extend(read);
+            return outs;
+        }
         let Some((fn_page, fourth, _)) = self.shark().filter(|_| self.step == Step::Live) else { return Vec::new() };
         self.cycle = self.cycle.wrapping_add(1);
         let page = shark_page(self.cycle, fn_page, fourth);
@@ -301,7 +395,7 @@ impl AnalogProtocol for RongYuan {
 
     fn identity(&self) -> Option<String> {
         match self.mode? {
-            Mode::Stream(b) => Some(b.product.to_string()),
+            Mode::Stream(b) | Mode::Snapshot(b) => Some(b.product.to_string()),
             Mode::Shark { board, .. } => Some(shark_identity(board)),
         }
     }
@@ -437,6 +531,67 @@ mod tests {
         assert_eq!(p.tick(0.0).len(), 4);
         // an echoed request isn't a page
         assert!(p.feature(0, &reply(&[0xE5, 0xFE, 1])).0.is_none());
+    }
+
+    #[test]
+    fn snapshot_boards_wait_for_the_page() {
+        // Akko MOD68 HE: board 3163 on 3151:5029
+        let mut p = RongYuan::new(0x3151, 0x5029);
+        p.start();
+        let (_, outs) = p.feature(0, &board_reply(3163, 0x0505));
+        assert_eq!(outs[1].data[0], 0xE6); // no radio version on these
+        assert_eq!(p.identity().as_deref(), Some("AKKOMOD68HE-3163"));
+        let (keys, outs) = p.feature(0, &reply(&[0xE6, 0xAA, 1]));
+        assert!(keys.is_none() && outs.is_empty());
+        assert!(!p.event_driven());
+        assert_eq!(p.units, 200);
+        let outs = p.tick(0.0);
+        assert_eq!(outs.iter().map(|o| o.kind).collect::<Vec<_>>(), [OutKind::Feature, OutKind::Pause(1), OutKind::GetFeature(64)]);
+        assert_eq!(outs[0].data, request(0xE5, 0xFE, 1, 0));
+        // the request echoed, even with an old page behind it: read again, don't ask again
+        let mut echo = outs[0].data.clone();
+        echo[28] = 50;
+        for i in 1..=TRIES {
+            let (keys, outs) = p.feature(0, &echo);
+            assert!(keys.is_none());
+            assert_eq!(outs.len(), if i < TRIES { 2 } else { 0 });
+        }
+        assert!(p.tick(0.0).iter().all(|o| o.kind != OutKind::Feature));
+        // the page: W (slot 14) at 400 of 800 units
+        let w = find_snapshot(3163, 0x3151, 0x5029).unwrap().keys.iter().find(|k| k.1 == 0x1A).unwrap().0 as usize;
+        let mut page = vec![0u8; 64];
+        page[2 * w..2 * w + 2].copy_from_slice(&400u16.to_le_bytes());
+        let keys = p.feature(0, &page).0.unwrap();
+        assert!((keys[&0x1A] - 0.5).abs() < 1e-9);
+        // then the next pages in turn, and a page with an impossible depth is dropped
+        assert_eq!(p.tick(0.0)[0].data[3], 1);
+        assert!(p.feature(0, &[0xFF; 64]).0.is_none());
+        assert_eq!(p.tick(0.0)[0].data[3], 2);
+    }
+
+    #[test]
+    fn unit_exceptions() {
+        let b = |n: u32, vid: u16, pid: u16| find(n, vid, pid).unwrap();
+        let e6 = reply(&[0xE6, 0xAA, 1]);
+        let urx = b(4175, 0x39AB, 0x9016);
+        assert_eq!([board_units(urx, 0x200, None), board_units(urx, 0x500, None), board_units(urx, 0x500, Some(&e6))], [10, 0, 200]);
+        assert_eq!(board_units(b(2807, 0x3151, 0x502F), 0x300, Some(&e6)), 100);
+        assert_eq!(board_units(b(3779, 0x38EE, 1), 0, None), 100);
+        assert_eq!(board_units(b(4158, 0x38EE, 1), 0x500, None), 200);
+        assert_eq!(board_units(b(4226, 0x3151, 0x5030), 0x500, None), 100);
+        assert_eq!(board_units(b(3793, 0x3151, 0x5030), 0x500, Some(&e6)), 200);
+    }
+
+    #[test]
+    fn jedel_reports_can_be_short() {
+        let mut p = RongYuan::new(0x3151, 0x502C);
+        p.start();
+        p.feature(0, &board_reply(2729, 0x0310));
+        p.feature(0, &reply(&[0x80, 0, 0]));
+        p.feature(0, &reply(&[0xE6, 0xAA, 0]));
+        let slot = find(2729, 0x3151, 0x502C).unwrap().keys[0].0;
+        assert!(!p.input(5, &[0x1B, 100, 0, slot]).0.unwrap().is_empty());
+        assert!(p.input(5, &[0x1B, 100, 0]).0.is_none());
     }
 
     #[test]

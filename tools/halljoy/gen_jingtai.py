@@ -1,5 +1,5 @@
 """Rust table for the JingTai boards (IROK, WLMOUSE, IYX, CAROTMAS) on the 0x5C frame protocol, from
-HallJoy's mg75_pro_protocol.h, wlmouse_ying75_protocol.h and jingtai_v1_profiles.h."""
+HallJoy's mg75_pro_protocol.h, slice75_protocol.h, wlmouse_ying75_protocol.h and jingtai_v1_profiles.h."""
 import os
 import sys
 
@@ -26,6 +26,10 @@ m = re.search(r'kModel\{"([^"]+)", L"([^"]+)", \{\{(.*?)\}\}, (\d+), (\d+)\}', y
 y_actions = nums(m.group(3))
 assert len(y_actions) == 126
 models[m.group(1)] = (m.group(2), int(m.group(5)), True, True, y_actions, [(0x36A7, 0xF887, "WLKB YING 75")])
+slice75 = open(HJ + r"\slice75_protocol.h", encoding="utf8").read()
+s_actions = nums(re.search(r"kFactoryActions = \{\s*\{(.*?)\}\};", slice75, re.S).group(1))
+assert len(s_actions) == 126 and "kRange = 3300" in slice75
+models["SLICE75-1CA3-0701"] = ("Chilkey Slice75 HE", 3300, True, False, s_actions, [(0x1CA3, 0x0701, "SLICE75 HE")])
 base = {}
 for m in re.finditer(r'Model (model_\w+)\{"([^"]+)",L"([^"]+)",\{\{([\d,]+)\}\},(\d+),(\d+)\}', jt):
     acts = nums(m.group(4))

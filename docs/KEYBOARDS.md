@@ -6,7 +6,7 @@ it with Depthpad; **untested** means the support is written from working code in
 but nobody has tried it with Depthpad yet. If you own one, please
 [tell us how it went](https://github.com/VanshajR/depthpad/issues/new?template=keyboard-support.yml).
 
-269 boards from 95 brands.
+362 boards from 107 brands.
 
 ## AIM1
 
@@ -28,11 +28,17 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## Akko
 
+- Akko 5075 V3 HE: untested, from HallJoy
+- Akko 5075 V5 HE: untested, from HallJoy
+- Akko 5087 V3 HE: untested, from HallJoy
 - Akko MOD 007 V5 HE: untested, from HallJoy
+- Akko MOD007 V5 HE: untested, from HallJoy
 - Akko MOD007B V3 HE: untested, from HallJoy
 - Akko MOD007S V3 HE: untested, from HallJoy
+- Akko MOD68 HE: untested, from HallJoy
 - Akko Ray68 HE: untested, from HallJoy
 - Akko TAC75 HE: untested, from HallJoy
+- Akko TAC75 HE (IPI firmware): untested, from HallJoy
 
 ## ANGRYSHARK
 
@@ -47,6 +53,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 ## ARDOR GAMING
 
 - ARDOR GAMING Radiant: untested, from HallJoy
+- ARDOR GAMING Viper: untested, from HallJoy
 
 ## ASTROMEDA
 
@@ -65,6 +72,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - ATK RS7 Air ISO: untested, from HallJoy
 - ATK RS7 Turbo: untested, from HallJoy
 - ATK RS7 V2 + RS7 Air: untested, from HallJoy
+- ATK RS8 Air: untested, from HallJoy
 
 ## Attack Shark
 
@@ -93,7 +101,13 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## AULA
 
+- AULA AG75: untested, from HallJoy
+- AULA HERO 68 Air: untested, from HallJoy
+- AULA HERO 68 HE: untested, from HallJoy
 - AULA HERO 68 HE PRO: untested, from HallJoy
+- AULA HERO 68 MINI: untested, from HallJoy
+- AULA HERO 99 HE: untested, from HallJoy
+- AULA HERO84 HE: untested, from HallJoy
 - AULA KP-TE153: untested, from HallJoy
 - AULA MINI 60 HE: untested, from Depthpad / HallJoy
 - AULA MINI 60 HE MAX: untested, from Depthpad / HallJoy
@@ -102,10 +116,15 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - AULA WIN 60 HE MAX / PRO: untested, from HallJoy
 - AULA WIN 68 HE: untested, from HallJoy
 - AULA WIN 68 HE PRO / MAX: untested, from HallJoy
+- AULA WIN 68 HE Ultra: untested, from HallJoy
 
 ## Blackstorm
 
 - Blackstorm Renegade HE: untested, from HallJoy
+
+## Bloody
+
+- Bloody MS98 Plus: untested, from AnalogSense
 
 ## BOYI
 
@@ -119,6 +138,23 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 - COLORFUL QY98 Ultra: untested, from HallJoy
 
+## Corsair
+
+- Corsair K70 PRO TKL: untested, from HallJoy
+- Corsair K70 PRO TKL (ISO): untested, from HallJoy
+- Corsair K70 PRO TKL (JIS): untested, from HallJoy
+- Corsair VANGUARD PRO 96: untested, from HallJoy
+- Corsair VANGUARD PRO 96 (ISO): untested, from HallJoy
+- Corsair VANGUARD PRO 96 (JIS): untested, from HallJoy
+
+## CritHit
+
+- CritHit C-LAVA 81 PRO: untested, from AnalogSense
+
+## Dark Project
+
+- Dark Project ALU87B: untested, from HallJoy
+
 ## DARKFORCE
 
 - DARKFORCE Fib(68): untested, from HallJoy
@@ -128,15 +164,21 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - DrunkDeer A75: untested, from AnalogSense
 - DrunkDeer A75 ISO: untested, from AnalogSense
 - DrunkDeer A75 Pro: untested, from AnalogSense
+- DrunkDeer A75 Ultra: untested, from AnalogSense
 - DrunkDeer G60: untested, from AnalogSense
 - DrunkDeer G65: untested, from AnalogSense
 - DrunkDeer G75: untested, from AnalogSense
 - DrunkDeer G75 JIS: untested, from AnalogSense
+- DrunkDeer keyboard (19F5 USB ID): untested, from AnalogSense
 
 ## DSPIXEL
 
 - DSPIXEL DS KEY: untested, from HallJoy
 - DSPIXEL Magic 80: untested, from HallJoy
+
+## E-YOOSO
+
+- E-YOOSO HZ-94: untested, from HallJoy
 
 ## E7
 
@@ -148,20 +190,26 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## EPOMAKER
 
+- EPOMAKER G84 HE: untested, from HallJoy
 - EPOMAKER G84 HE JIS: untested, from HallJoy
 - EPOMAKER HE108: untested, from HallJoy
 - EPOMAKER HE60 Lite: untested, from HallJoy
 - EPOMAKER HE60 Wired: untested, from HallJoy
 - EPOMAKER HE60 Wireless: untested, from HallJoy
 - EPOMAKER HE65 Mag: untested, from HallJoy
+- EPOMAKER HE65 V2: untested, from HallJoy
 - EPOMAKER HE68 Lite: untested, from HallJoy
 - EPOMAKER HE68 Mag: untested, from HallJoy
 - EPOMAKER HE75 Mag: untested, from HallJoy
 - EPOMAKER HE75 V2: untested, from HallJoy
+- EPOMAKER HE75 V2 TMR: untested, from HallJoy
+- EPOMAKER HE80: untested, from Depthpad / HallJoy
+- EPOMAKER Magcore 87: untested, from HallJoy
 
 ## Everglide
 
 - Everglide SU75 Pro: untested, from HallJoy
+- Everglide SU75 Ultra / SU75 Pro V2: untested, from HallJoy
 
 ## EvoFox
 
@@ -179,6 +227,10 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - EWEADN ZAP68 SE: untested, from HallJoy
 - EWEADN ZAP68 Ultra HE: untested, from HallJoy
 - EWEADN ZAP87 HE: untested, from HallJoy
+
+## Fire Phoenix
+
+- Fire Phoenix BK-X68: untested, from Depthpad / HallJoy
 
 ## FL ESPORTS
 
@@ -221,6 +273,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - GamaKay NS68: untested, from HallJoy
 - GamaKay NS75: untested, from HallJoy
 - GamaKay TK75 HE: untested, from HallJoy
+- GamaKay TK75 HE V2: untested, from HallJoy
 - GamaKay TK75 TMR: untested, from HallJoy
 
 ## Game Arena
@@ -274,12 +327,15 @@ but nobody has tried it with Depthpad yet. If you own one, please
 ## IPI
 
 - IPI Aurora75 PRO: untested, from HallJoy
+- IPI Cloud98: untested, from HallJoy
+- IPI Flash 75 PRO: untested, from HallJoy
 - IPI flash68: untested, from HallJoy
 - IPI QBZ65 + AURORA65 + AURORA65W + RAIN65: untested, from HallJoy
 - IPI QBZ75 + Aurora 75: untested, from HallJoy
 
 ## IROK
 
+- IROK Mars68 Pro: untested, from HallJoy
 - IROK Mercury68: untested, from HallJoy
 - IROK Mercury68 Pro: untested, from HallJoy
 - IROK MG75 Max: untested, from HallJoy
@@ -288,6 +344,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - IROK NA87 Pro: untested, from HallJoy
 - IROK ND63: untested, from HallJoy
 - IROK ND63 (cyan switches): untested, from HallJoy
+- IROK ND75: untested, from HallJoy
 
 ## IYX
 
@@ -307,14 +364,41 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## Keychron
 
+- Keychron K10 HE: untested, from HallJoy
+- Keychron K10 HE (ISO): untested, from HallJoy
 - Keychron K2 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron K3 HE: untested, from HallJoy
+- Keychron K3 HE (ISO): untested, from HallJoy
+- Keychron K3 HE (JIS): untested, from HallJoy
 - Keychron K4 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron K4 HE (ISO): untested, from HallJoy
+- Keychron K4 HE (JIS): untested, from HallJoy
 - Keychron K6 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron K8 HE: untested, from HallJoy
+- Keychron K8 HE (ISO): untested, from HallJoy
+- Keychron K8 HE (JIS): untested, from HallJoy
 - Keychron Q1 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron Q1 HE 8K: untested, from HallJoy
+- Keychron Q1 HE 8K (ISO): untested, from HallJoy
+- Keychron Q1 HE 8K (JIS): untested, from HallJoy
+- Keychron Q12 HE: untested, from HallJoy
+- Keychron Q12 HE (ISO): untested, from HallJoy
 - Keychron Q2 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
 - Keychron Q3 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron Q3 HE (ISO): untested, from HallJoy
+- Keychron Q3 HE (JIS): untested, from HallJoy
+- Keychron Q3 HE 8K: untested, from HallJoy
+- Keychron Q3 HE 8K (ISO): untested, from HallJoy
+- Keychron Q3 HE 8K (JIS): untested, from HallJoy
 - Keychron Q4 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
 - Keychron Q5 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
+- Keychron Q5 HE (ISO): untested, from HallJoy
+- Keychron Q5 HE (JIS): untested, from HallJoy
+- Keychron Q5 HE 8K: untested, from HallJoy
+- Keychron Q6 HE: untested, from HallJoy
+- Keychron Q6 HE (ISO): untested, from HallJoy
+- Keychron Q6 HE (JIS): untested, from HallJoy
+- Keychron Q6 HE 8K: untested, from HallJoy
 
 ## Keydous
 
@@ -324,6 +408,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - Keydous NJ81-CP V3 HE: untested, from HallJoy
 - Keydous NJ98-CP: untested, from HallJoy
 - Keydous NJ98-CP V4 HE: untested, from HallJoy
+- Keydous NJ98-CP V4S TMR: untested, from HallJoy
 
 ## KiiBOOM
 
@@ -337,6 +422,10 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 - KYSONA KM82 HE: untested, from HallJoy
 
+## LANGTU
+
+- LANGTU BOOM68-USB: untested, from HallJoy
+
 ## Lemokey
 
 - Lemokey P1 HE: untested, from AnalogSense (Official firmware is polled key by key, which can lag; the custom firmware at analogsense.org/firmware sends full analog reports.)
@@ -345,6 +434,12 @@ but nobody has tried it with Depthpad yet. If you own one, please
 ## LinkerFoo
 
 - LinkerFoo LF67R1: untested, from HallJoy
+
+## Logitech
+
+- Logitech G PRO X2 RAPID: untested, from HallJoy
+- Logitech G512 X 75: untested, from HallJoy
+- Logitech G512 X 75 (ISO): untested, from HallJoy
 
 ## LOMZ
 
@@ -380,16 +475,24 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - MEETION Magic A68: untested, from HallJoy
 - MEETION Magic A75: untested, from HallJoy
 
+## MelGeek
+
+- MelGeek MADE68 Air: untested, from HallJoy
+
 ## MICROPACK
 
 - MICROPACK K-68M: untested, from HallJoy
 
 ## MonsGeek
 
+- MonsGeek FUN60 Max: untested, from HallJoy
 - MonsGeek FUN60 Pro: untested, from HallJoy
+- MonsGeek FUN60 Ultra: untested, from HallJoy
 - MonsGeek FUN60 Ultra TMR: untested, from HallJoy
 - MonsGeek FUN68 HE: untested, from HallJoy
 - MonsGeek FUN75: untested, from HallJoy
+- MonsGeek FUN87 HE: untested, from HallJoy
+- MonsGeek M1 V5 HE: untested, from HallJoy
 - MonsGeek M1 V5 TMR: untested, from HallJoy
 - MonsGeek M2 V5 HE: untested, from HallJoy
 - MonsGeek M3 V5 HE: untested, from HallJoy
@@ -397,6 +500,11 @@ but nobody has tried it with Depthpad yet. If you own one, please
 ## MSI
 
 - MSI STRIKE 700 HE: untested, from HallJoy
+
+## Neo
+
+- Neo65 Sonic HE+: untested, from HallJoy
+- Neo65 Sonic HE+ (ISO): untested, from HallJoy
 
 ## Ninjadog
 
@@ -451,7 +559,13 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## Redragon
 
+- Redragon K552-M HE (BR): untested, from HallJoy
+- Redragon K552-M HE (UK): untested, from HallJoy
+- Redragon K552-M HE (US): untested, from HallJoy
+- Redragon K556RGB-M (BR): untested, from HallJoy
 - Redragon K617 HE: untested, from HallJoy
+- Redragon K617 HE (BR): untested, from HallJoy
+- Redragon K617 HE (UK): untested, from HallJoy
 - Redragon K673 HE (BR): untested, from HallJoy
 - Redragon K673 HE (UK): untested, from HallJoy
 - Redragon K673 HE (US): untested, from HallJoy
@@ -459,6 +573,8 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - Redragon K686 HE (UK): untested, from HallJoy
 - Redragon K686 HE (US): untested, from HallJoy
 - Redragon K709 HE: untested, from AnalogSense
+- Redragon Otiim K729: untested, from AnalogSense
+- Redragon Otiim K729 (BR): untested, from AnalogSense
 
 ## Royal Kludge
 
@@ -493,9 +609,17 @@ but nobody has tried it with Depthpad yet. If you own one, please
 - Skyloong GK68 HE: untested, from HallJoy
 - Skyloong GK75 HE: untested, from HallJoy
 
+## SparkLink
+
+- SparkLink HE keyboard (AULA, EWEADN, IPI, IROK and more): untested, from HallJoy (about 550 USB IDs from the makers' own list, including AULA, EWEADN, IPI and IROK boards)
+
 ## SteelSeries
 
 - SteelSeries Apex Pro: untested, from HallJoy
+- SteelSeries Apex Pro Mini Wireless (USB cable): untested, from HallJoy
+- SteelSeries Apex Pro TKL Gen 3: untested, from HallJoy
+- SteelSeries Apex Pro TKL Gen 3 (ISO): untested, from HallJoy
+- SteelSeries Apex Pro TKL Gen 3 (JIS): untested, from HallJoy
 
 ## Sunsonny
 
@@ -517,6 +641,7 @@ but nobody has tried it with Depthpad yet. If you own one, please
 
 ## URX
 
+- URX Core 75HE: untested, from HallJoy
 - URX Core68 HE: untested, from HallJoy
 
 ## Valkyrie
@@ -534,6 +659,10 @@ but nobody has tried it with Depthpad yet. If you own one, please
 ## Veekos
 
 - Veekos Shine60 HE: untested, from HallJoy
+
+## Weikav
+
+- Weikav EG75 HE: untested, from HallJoy
 
 ## WLMOUSE
 

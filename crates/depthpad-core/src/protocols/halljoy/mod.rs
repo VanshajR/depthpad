@@ -10,11 +10,19 @@ use std::collections::BTreeMap;
 use super::analog::{AnalogProtocol, Keys};
 
 pub mod apex;
+pub mod apex_gen3;
 pub mod aula_w669;
+mod catalogs;
+pub mod corsair;
+pub mod hero;
 pub mod hex80;
 mod hex80_tables;
 pub mod ipi;
 mod ipi_tables;
+pub mod keychron;
+pub mod logitech;
+pub mod melgeek;
+pub mod polled;
 pub mod rongyuan;
 pub mod sayo;
 pub mod sparklink;
@@ -26,16 +34,47 @@ mod rongyuan_tables;
 pub fn for_driver(driver: &str, usb: &super::UsbInfo) -> Option<Box<dyn AnalogProtocol>> {
     let (vendor_id, product_id) = (usb.vendor_id, usb.product_id);
     Some(match driver {
-        "aula-w669" => Box::new(aula_w669::AulaW669::default()),
+        "aula-w669" => Box::new(aula_w669::AulaW669::new(usb)),
         "rongyuan" => Box::new(rongyuan::RongYuan::new(vendor_id, product_id)),
         "sparkplay" => Box::new(sparkplay::SparkPlay::new(usb)),
         "hex80" => Box::new(hex80::Hex80::new(product_id)),
         "ipi" => Box::new(ipi::Ipi::default()),
         "sayo" => Box::new(sayo::Sayo::default()),
+        "steelseries-apex" if matches!(product_id, 0x1626 | 0x1642) => Box::new(apex_gen3::ApexGen3::new(product_id)),
         "steelseries-apex" => Box::new(apex::Apex::default()),
-        "sparklink" => Box::new(sparklink::SparkLink::default()),
+        "sparklink" => Box::new(sparklink::SparkLink::new(usb)),
+        "corsair" if product_id == 0x2B0E => Box::new(corsair::Vanguard::new(session_token())),
+        "corsair" => Box::new(corsair::K70Tkl::default()),
+        "logitech" => Box::new(logitech::Logitech::new(product_id)),
+        "melgeek" => Box::new(melgeek::MelGeek::default()),
+        "aula-hero" => Box::new(hero::HeroHe::default()),
+        "keychron-stock" => Box::new(keychron::Keychron::new(keychron::find(vendor_id, product_id)?)),
+        "magcore87" => Box::new(polled::Magcore87::default()),
+        "neo65" => Box::new(polled::Neo65::new(product_id)),
+        "boom68" => Box::new(polled::Boom68::default()),
         _ => return None,
     })
+}
+
+/// A number other programs wouldn't use, to name a session with the keyboard.
+fn session_token() -> u32 {
+    let t = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+    t.subsec_nanos() ^ std::process::id()
+}
+
+/// How long the last request has gone unanswered (protocols only see the clock in `tick`).
+#[derive(Default)]
+pub(crate) struct Waiting {
+    since: Option<f64>,
+}
+
+impl Waiting {
+    pub fn restart(&mut self) {
+        self.since = None;
+    }
+    pub fn over(&mut self, now: f64, secs: f64) -> bool {
+        now - *self.since.get_or_insert(now) > secs
+    }
 }
 
 /// Key depth by matrix position, published by analog code. Two positions can carry the same

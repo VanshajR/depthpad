@@ -11,6 +11,8 @@ The keyboard is a Sonix chip with 4 interfaces. Analog data comes from the vendo
 
 The same chip family (manufacturer `0x0166`, product `0x110C`) is used by the AULA MINI60 HE boards and the AK820 MAX HE `0C45:80B1`.
 
+The Fire Phoenix BK-X68 (`0C45:80CC`, over USB) uses the same interface, stream and key positions. Depthpad hasn't been tried on one yet. [HallJoy's tests](https://github.com/PashOK7/HallJoy/blob/main/docs/current/FIRE_PHOENIX_BK_X68_2026-12-12.md) found it also misses simultaneous presses and releases. Its `66` / `67` commands are sent without the last-chunk flag, and since its stream may pause while keys are held still, silence doesn't clear held depths.
+
 **Request:** `AA <cmd> <len> <addr lo> <addr hi> 00 <last> 00 <data…>`
 **Reply:** `55 <cmd> <len> <addr lo> <addr hi> …`. The reply echoes the request's command, length and address.
 

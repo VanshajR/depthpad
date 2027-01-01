@@ -1,0 +1,3554 @@
+{
+  "id": "sparklink-he",
+  "name": "SparkLink HE keyboard (AULA, EWEADN, IPI, IROK and more)",
+  "vendor": "SparkLink",
+  "driver": "sparklink",
+  "status": "untested",
+  "usb": [
+    {
+      "vid": "17EF",
+      "pid": "6301",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0103",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0104",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0105",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "030B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "030D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "030E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "030F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0310",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0311",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0408",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0409",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0511",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0527",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0528",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "052A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "052B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "052C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "052D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0531",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0532",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0535",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0537",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "053A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "053B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "053D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "053E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0540",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0541",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0542",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0543",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0544",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0545",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "054F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0550",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0551",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0552",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0554",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0607",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0814",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0834",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0838",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0849",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "085C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "085F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0863",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0867",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0868",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "086B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "086C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "086E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0905",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0906",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0907",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "090C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "090D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "090E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "090F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0910",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0911",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0912",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0913",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0914",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0916",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0917",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0918",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0919",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "091A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "091C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "091D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0A0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0A23",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0A24",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0E04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0E05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F0E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F10",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "0F11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1107",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1108",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1109",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1305",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1306",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1504",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1506",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1507",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1508",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "150C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "150D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1608",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1905",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A10",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A13",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1A14",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B10",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B13",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B14",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B15",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1B19",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C10",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C12",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C13",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C14",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C15",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C18",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C19",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C1A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C1F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C20",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C23",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C24",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C2F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C30",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C31",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C32",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C33",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C34",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C35",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C37",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C38",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C3F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C40",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C42",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C43",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C45",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C47",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C48",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C49",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C4A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C4B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C4C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C4D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C4E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C50",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1C51",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1E03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1E04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1E05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1F03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "1F06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2204",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2403",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2404",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2405",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2406",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2407",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2501",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2503",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2602",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2706",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2707",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2708",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2709",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "270A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2802",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2B02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C12",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C13",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C14",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C18",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C19",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C1A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C1B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C1C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C1D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C20",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C21",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C22",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C24",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C25",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C26",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C27",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C28",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C29",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C2A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2C2B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2F02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2F03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2F04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "2F05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3003",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3006",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3007",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3008",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3009",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "300A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "300B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "300D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "300E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "300F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3503",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3504",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3505",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3506",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3507",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3508",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3509",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "350A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "350B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "350C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "350D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3701",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3702",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3801",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3803",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3804",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3904",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3906",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "390A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "390B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "390C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3912",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3914",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3916",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3919",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "391F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3920",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3925",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3926",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3927",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3928",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3929",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "392A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "392B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "392C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "392F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3A0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3C01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D0C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D0F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D10",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D13",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3D14",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "3E01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4102",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4201",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4302",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4303",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4401",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4402",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4405",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4506",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4507",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4508",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4509",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "450B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "450F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4510",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4512",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4519",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "451A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "451C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4520",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4525",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4526",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4527",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4528",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4529",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "452A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "452C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4703",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4802",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4B04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4B05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4B07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C0D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4C0E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "4E01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5003",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5004",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5201",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5301",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5303",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5401",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5405",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5406",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5407",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5409",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "540B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "540C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "540D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "540E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "540F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5411",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5412",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5414",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5415",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5418",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5419",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "541F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5420",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5421",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5422",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5423",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5501",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5601",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5701",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5801",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5802",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5803",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5804",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5806",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5807",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5808",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5901",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5902",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5904",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5905",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5906",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5907",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5908",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5909",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "590A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "590B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5A01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5A02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E0A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E0B",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "5E0E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6002",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6101",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6301",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6302",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6303",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6401",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6402",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6501",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6502",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6503",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6504",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6506",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6507",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6601",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6701",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6703",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6705",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6801",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6803",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6804",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6805",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6808",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6901",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A08",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6A09",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6B01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6B02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6B03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6C01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6C03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6C04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6C05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6D01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6D02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6E07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F06",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "6F07",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7002",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7102",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7201",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7202",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7203",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7204",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7207",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7302",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7401",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7501",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7502",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7604",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7701",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7802",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7803",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7902",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7903",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7A01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7A02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7A03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7B01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7B02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7B04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7B05",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7D01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7E01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7F01",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7F02",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7F03",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "7F04",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8101",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8202",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8501",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8601",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8701",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8801",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "1CA6",
+      "pid": "8901",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "2DC8",
+      "pid": "206F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2601",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2602",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2603",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2604",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2605",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3233",
+      "pid": "2606",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "32CA",
+      "pid": "28E9",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "36B5",
+      "pid": "75D2",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "36B5",
+      "pid": "75D4",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "C001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "D001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "D002",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "D003",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "D004",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "E001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "371C",
+      "pid": "F001",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "271C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "272C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "272D",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "272E",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "272F",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2730",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2731",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2743",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2745",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2754",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2763",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28D0",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28D1",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28D2",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28DB",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28DD",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28DE",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28DF",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28E0",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28E1",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28EF",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28F0",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28F1",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28F2",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28F5",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "28F6",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2902",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2903",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2904",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2905",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2906",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2907",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2909",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "290A",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38A6",
+      "pid": "2912",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38EE",
+      "pid": "0036",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "38EE",
+      "pid": "0037",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "391D",
+      "pid": "2002",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3973",
+      "pid": "0105",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3973",
+      "pid": "0106",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3973",
+      "pid": "0108",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3973",
+      "pid": "0109",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "39A5",
+      "pid": "5E11",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "39A5",
+      "pid": "5E12",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "3CA2",
+      "pid": "0A2C",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    },
+    {
+      "vid": "7968",
+      "pid": "7000",
+      "usage_page": "FFB0",
+      "usage": "0001"
+    }
+  ],
+  "travel_mm": 3.5,
+  "width_units": 22.5,
+  "note": "Works from the makers' own list of SparkLink keyboards. Models Depthpad has no drawing of are shown as a full-size keyboard.",
+  "rows": [
+    [
+      [41, "Esc", 1.0],
+      { "pos": 58, "legend": "F1", "w": 1.0, "x": 1.0 },
+      [59, "F2", 1.0],
+      [60, "F3", 1.0],
+      [61, "F4", 1.0],
+      { "pos": 62, "legend": "F5", "w": 1.0, "x": 0.5 },
+      [63, "F6", 1.0],
+      [64, "F7", 1.0],
+      [65, "F8", 1.0],
+      { "pos": 66, "legend": "F9", "w": 1.0, "x": 0.5 },
+      [67, "F10", 1.0],
+      [68, "F11", 1.0],
+      [69, "F12", 1.0],
+      { "pos": 70, "legend": "PrtSc", "w": 1.0, "x": 0.25 },
+      [71, "ScrLk", 1.0],
+      [72, "Pause", 1.0]
+    ],
+    [
+      { "pos": 53, "legend": "`", "w": 1.0, "h": 0.92, "y": 0.23 },
+      { "pos": 30, "legend": "1", "w": 1.0, "h": 0.92 },
+      { "pos": 31, "legend": "2", "w": 1.0, "h": 0.92 },
+      { "pos": 32, "legend": "3", "w": 1.0, "h": 0.92 },
+      { "pos": 33, "legend": "4", "w": 1.0, "h": 0.92 },
+      { "pos": 34, "legend": "5", "w": 1.0, "h": 0.92 },
+      { "pos": 35, "legend": "6", "w": 1.0, "h": 0.92 },
+      { "pos": 36, "legend": "7", "w": 1.0, "h": 0.92 },
+      { "pos": 37, "legend": "8", "w": 1.0, "h": 0.92 },
+      { "pos": 38, "legend": "9", "w": 1.0, "h": 0.92 },
+      { "pos": 39, "legend": "0", "w": 1.0, "h": 0.92 },
+      { "pos": 45, "legend": "-", "w": 1.0, "h": 0.92 },
+      { "pos": 46, "legend": "=", "w": 1.0, "h": 0.92 },
+      { "pos": 42, "legend": "Backspace", "w": 1.93, "h": 0.92 },
+      { "pos": 73, "legend": "Ins", "w": 1.0, "h": 0.92, "x": 0.32 },
+      { "pos": 74, "legend": "Home", "w": 1.0, "h": 0.92 },
+      { "pos": 75, "legend": "PgUp", "w": 1.0, "h": 0.92 },
+      { "pos": 83, "legend": "Num", "w": 1.0, "h": 0.92, "x": 0.25 },
+      { "pos": 84, "legend": "/", "w": 1.0, "h": 0.92 },
+      { "pos": 85, "legend": "*", "w": 1.0, "h": 0.92 },
+      { "pos": 86, "legend": "-", "w": 1.0, "h": 0.92 }
+    ],
+    [
+      { "pos": 43, "legend": "Tab", "w": 1.37, "x": 0.13, "y": -0.08 },
+      [20, "Q", 1.0],
+      [26, "W", 1.0],
+      [8, "E", 1.0],
+      [21, "R", 1.0],
+      [23, "T", 1.0],
+      [28, "Y", 1.0],
+      [24, "U", 1.0],
+      [12, "I", 1.0],
+      [18, "O", 1.0],
+      [19, "P", 1.0],
+      [47, "[", 1.0],
+      [48, "]", 1.0],
+      { "pos": 49, "legend": "\\", "w": 1.39, "x": 0.09 },
+      { "pos": 76, "legend": "Del", "w": 1.0, "x": 0.27 },
+      [77, "End", 1.0],
+      [78, "PgDn", 1.0],
+      { "pos": 95, "legend": "7", "w": 1.0, "x": 0.25 },
+      [96, "8", 1.0],
+      [97, "9", 1.0],
+      { "pos": 87, "legend": "+", "w": 1.0, "h": 1.93 }
+    ],
+    [
+      { "pos": 57, "legend": "Caps", "w": 1.6, "x": 0.13 },
+      { "pos": 4, "legend": "A", "w": 1.0, "x": 0.02 },
+      [22, "S", 1.0],
+      [7, "D", 1.0],
+      [9, "F", 1.0],
+      [10, "G", 1.0],
+      [11, "H", 1.0],
+      [13, "J", 1.0],
+      [14, "K", 1.0],
+      [15, "L", 1.0],
+      [51, ";", 1.0],
+      [52, "'", 1.0],
+      [40, "Enter", 2.17],
+      { "pos": 92, "legend": "4", "w": 1.0, "x": 3.58 },
+      [93, "5", 1.0],
+      [94, "6", 1.0]
+    ],
+    [
+      { "pos": 225, "legend": "Shift", "w": 2.12, "x": 0.13 },
+      [29, "Z", 1.0],
+      [27, "X", 1.0],
+      [6, "C", 1.0],
+      [25, "V", 1.0],
+      [5, "B", 1.0],
+      [17, "N", 1.0],
+      [16, "M", 1.0],
+      [54, ",", 1.0],
+      [55, ".", 1.0],
+      [56, "/", 1.0],
+      { "pos": 229, "legend": "Shift", "w": 2.66, "x": 0.06 },
+      { "pos": 82, "legend": "↑", "w": 1.0, "x": 1.28 },
+      { "pos": 89, "legend": "1", "w": 1.0, "x": 1.25 },
+      [90, "2", 1.0],
+      [91, "3", 1.0],
+      { "pos": 88, "legend": "Enter", "w": 1.0, "h": 1.93 }
+    ],
+    [
+      { "pos": 224, "legend": "Ctrl", "w": 1.37, "x": 0.13 },
+      { "pos": 227, "legend": "Win", "w": 1.15, "x": 0.12 },
+      { "pos": 226, "legend": "Alt", "w": 1.15, "x": 0.1 },
+      { "pos": 44, "legend": "", "w": 5.6, "x": 0.11 },
+      { "pos": 230, "legend": "Alt", "w": 1.15, "x": 0.1 },
+      { "pos": 231, "legend": "Win", "w": 1.15, "x": 0.02 },
+      { "pos": 232, "legend": "Fn", "w": 1.15, "x": 0.16 },
+      { "pos": 228, "legend": "Ctrl", "w": 1.39, "x": 0.13 },
+      { "pos": 80, "legend": "←", "w": 1.0, "x": 0.27 },
+      [81, "↓", 1.0],
+      [79, "→", 1.0],
+      { "pos": 98, "legend": "0", "w": 1.93, "x": 0.25 },
+      { "pos": 99, "legend": ".", "w": 1.0, "x": 0.07 }
+    ]
+  ],
+  "keys": {
+    "4": { "hid": 4, "key": "KeyA" },
+    "5": { "hid": 5, "key": "KeyB" },
+    "6": { "hid": 6, "key": "KeyC" },
+    "7": { "hid": 7, "key": "KeyD" },
+    "8": { "hid": 8, "key": "KeyE" },
+    "9": { "hid": 9, "key": "KeyF" },
+    "10": { "hid": 10, "key": "KeyG" },
+    "11": { "hid": 11, "key": "KeyH" },
+    "12": { "hid": 12, "key": "KeyI" },
+    "13": { "hid": 13, "key": "KeyJ" },
+    "14": { "hid": 14, "key": "KeyK" },
+    "15": { "hid": 15, "key": "KeyL" },
+    "16": { "hid": 16, "key": "KeyM" },
+    "17": { "hid": 17, "key": "KeyN" },
+    "18": { "hid": 18, "key": "KeyO" },
+    "19": { "hid": 19, "key": "KeyP" },
+    "20": { "hid": 20, "key": "KeyQ" },
+    "21": { "hid": 21, "key": "KeyR" },
+    "22": { "hid": 22, "key": "KeyS" },
+    "23": { "hid": 23, "key": "KeyT" },
+    "24": { "hid": 24, "key": "KeyU" },
+    "25": { "hid": 25, "key": "KeyV" },
+    "26": { "hid": 26, "key": "KeyW" },
+    "27": { "hid": 27, "key": "KeyX" },
+    "28": { "hid": 28, "key": "KeyY" },
+    "29": { "hid": 29, "key": "KeyZ" },
+    "30": { "hid": 30, "key": "Digit1" },
+    "31": { "hid": 31, "key": "Digit2" },
+    "32": { "hid": 32, "key": "Digit3" },
+    "33": { "hid": 33, "key": "Digit4" },
+    "34": { "hid": 34, "key": "Digit5" },
+    "35": { "hid": 35, "key": "Digit6" },
+    "36": { "hid": 36, "key": "Digit7" },
+    "37": { "hid": 37, "key": "Digit8" },
+    "38": { "hid": 38, "key": "Digit9" },
+    "39": { "hid": 39, "key": "Digit0" },
+    "40": { "hid": 40, "key": "Enter" },
+    "41": { "hid": 41, "key": "Escape" },
+    "42": { "hid": 42, "key": "Backspace" },
+    "43": { "hid": 43, "key": "Tab" },
+    "44": { "hid": 44, "key": "Space" },
+    "45": { "hid": 45, "key": "Minus" },
+    "46": { "hid": 46, "key": "Equal" },
+    "47": { "hid": 47, "key": "BracketLeft" },
+    "48": { "hid": 48, "key": "BracketRight" },
+    "49": { "hid": 49, "key": "Backslash" },
+    "51": { "hid": 51, "key": "Semicolon" },
+    "52": { "hid": 52, "key": "Quote" },
+    "53": { "hid": 53, "key": "Backquote" },
+    "54": { "hid": 54, "key": "Comma" },
+    "55": { "hid": 55, "key": "Period" },
+    "56": { "hid": 56, "key": "Slash" },
+    "57": { "hid": 57, "key": "CapsLock" },
+    "58": { "hid": 58, "key": "F1" },
+    "59": { "hid": 59, "key": "F2" },
+    "60": { "hid": 60, "key": "F3" },
+    "61": { "hid": 61, "key": "F4" },
+    "62": { "hid": 62, "key": "F5" },
+    "63": { "hid": 63, "key": "F6" },
+    "64": { "hid": 64, "key": "F7" },
+    "65": { "hid": 65, "key": "F8" },
+    "66": { "hid": 66, "key": "F9" },
+    "67": { "hid": 67, "key": "F10" },
+    "68": { "hid": 68, "key": "F11" },
+    "69": { "hid": 69, "key": "F12" },
+    "70": { "hid": 70, "key": "PrintScreen" },
+    "71": { "hid": 71, "key": "ScrollLock" },
+    "72": { "hid": 72, "key": "Pause" },
+    "73": { "hid": 73, "key": "Insert" },
+    "74": { "hid": 74, "key": "Home" },
+    "75": { "hid": 75, "key": "PageUp" },
+    "76": { "hid": 76, "key": "Delete" },
+    "77": { "hid": 77, "key": "End" },
+    "78": { "hid": 78, "key": "PageDown" },
+    "79": { "hid": 79, "key": "ArrowRight" },
+    "80": { "hid": 80, "key": "ArrowLeft" },
+    "81": { "hid": 81, "key": "ArrowDown" },
+    "82": { "hid": 82, "key": "ArrowUp" },
+    "83": { "hid": 83, "key": "NumLock" },
+    "84": { "hid": 84, "key": "NumpadDivide" },
+    "85": { "hid": 85, "key": "NumpadMultiply" },
+    "86": { "hid": 86, "key": "NumpadSubtract" },
+    "87": { "hid": 87, "key": "NumpadAdd" },
+    "88": { "hid": 88, "key": "NumpadEnter" },
+    "89": { "hid": 89, "key": "Numpad1" },
+    "90": { "hid": 90, "key": "Numpad2" },
+    "91": { "hid": 91, "key": "Numpad3" },
+    "92": { "hid": 92, "key": "Numpad4" },
+    "93": { "hid": 93, "key": "Numpad5" },
+    "94": { "hid": 94, "key": "Numpad6" },
+    "95": { "hid": 95, "key": "Numpad7" },
+    "96": { "hid": 96, "key": "Numpad8" },
+    "97": { "hid": 97, "key": "Numpad9" },
+    "98": { "hid": 98, "key": "Numpad0" },
+    "99": { "hid": 99, "key": "NumpadDecimal" },
+    "224": { "hid": 224, "key": "ControlLeft" },
+    "225": { "hid": 225, "key": "ShiftLeft" },
+    "226": { "hid": 226, "key": "AltLeft" },
+    "227": { "hid": 227, "key": "MetaLeft" },
+    "228": { "hid": 228, "key": "ControlRight" },
+    "229": { "hid": 229, "key": "ShiftRight" },
+    "230": { "hid": 230, "key": "AltRight" },
+    "231": { "hid": 231, "key": "MetaRight" },
+    "232": { "hid": 0, "key": "Fn", "code": 1033 }
+  }
+}

@@ -451,6 +451,12 @@
     },
     {
       "vid": "373B",
+      "pid": "12A0",
+      "usage_page": "FF60",
+      "usage": "0061"
+    },
+    {
+      "vid": "373B",
       "pid": "12AD",
       "usage_page": "FF60",
       "usage": "0061"
@@ -506,6 +512,12 @@
     {
       "vid": "373B",
       "pid": "1318",
+      "usage_page": "FF60",
+      "usage": "0061"
+    },
+    {
+      "vid": "373B",
+      "pid": "1330",
       "usage_page": "FF60",
       "usage": "0061"
     },

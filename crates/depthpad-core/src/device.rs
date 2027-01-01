@@ -26,6 +26,8 @@ const BUNDLED: &[&str] = &[
     include_str!("../data/devices/aula-mini60-he-pro.json"),
     include_str!("../data/devices/aula-mini60-he-max.json"),
     include_str!("../data/devices/ajazz-ak820-max-he.json"),
+    include_str!("../data/devices/fire-phoenix-bk-x68.json"),
+    include_str!("../data/devices/epomaker-he80.json"),
     include_str!("../data/devices/wooting.json"),
     include_str!("../data/devices/razer-huntsman-v2-analog.json"),
     include_str!("../data/devices/razer-huntsman-mini-analog.json"),
@@ -56,6 +58,51 @@ const BUNDLED: &[&str] = &[
     include_str!("../data/devices/keychron-q2-he.json"),
     include_str!("../data/devices/keychron-q4-he.json"),
     include_str!("../data/devices/lemokey-p1-he-iso.json"),
+    include_str!("../data/devices/sparklink-he.json"),
+    include_str!("../data/devices/steelseries-apex-pro-tkl-gen3.json"),
+    include_str!("../data/devices/steelseries-apex-pro-mini-wireless.json"),
+    include_str!("../data/devices/drunkdeer-19f5.json"),
+    include_str!("../data/devices/crithit-c-lava-81-pro.json"),
+    include_str!("../data/devices/redragon-otiim-k729.json"),
+    include_str!("../data/devices/redragon-otiim-k729-br.json"),
+    include_str!("../data/devices/bloody-ms98-plus.json"),
+    include_str!("../data/devices/keychron-q3-he-iso.json"),
+    include_str!("../data/devices/keychron-q3-he-jis.json"),
+    include_str!("../data/devices/keychron-q5-he-iso.json"),
+    include_str!("../data/devices/keychron-q5-he-jis.json"),
+    include_str!("../data/devices/keychron-q6-he.json"),
+    include_str!("../data/devices/keychron-q6-he-iso.json"),
+    include_str!("../data/devices/keychron-q6-he-jis.json"),
+    include_str!("../data/devices/keychron-q12-he.json"),
+    include_str!("../data/devices/keychron-q12-he-iso.json"),
+    include_str!("../data/devices/keychron-k3-he.json"),
+    include_str!("../data/devices/keychron-k3-he-iso.json"),
+    include_str!("../data/devices/keychron-k3-he-jis.json"),
+    include_str!("../data/devices/keychron-k4-he-iso.json"),
+    include_str!("../data/devices/keychron-k4-he-jis.json"),
+    include_str!("../data/devices/keychron-k8-he.json"),
+    include_str!("../data/devices/keychron-k8-he-iso.json"),
+    include_str!("../data/devices/keychron-k8-he-jis.json"),
+    include_str!("../data/devices/keychron-k10-he.json"),
+    include_str!("../data/devices/keychron-k10-he-iso.json"),
+    include_str!("../data/devices/keychron-q1-he-8k.json"),
+    include_str!("../data/devices/keychron-q1-he-8k-iso.json"),
+    include_str!("../data/devices/keychron-q1-he-8k-jis.json"),
+    include_str!("../data/devices/keychron-q3-he-8k.json"),
+    include_str!("../data/devices/keychron-q3-he-8k-iso.json"),
+    include_str!("../data/devices/keychron-q3-he-8k-jis.json"),
+    include_str!("../data/devices/keychron-q5-he-8k.json"),
+    include_str!("../data/devices/keychron-q6-he-8k.json"),
+    include_str!("../data/devices/corsair-k70-pro-tkl.json"),
+    include_str!("../data/devices/corsair-vanguard-pro-96.json"),
+    include_str!("../data/devices/logitech-g-pro-x2-rapid.json"),
+    include_str!("../data/devices/logitech-g512-x-75.json"),
+    include_str!("../data/devices/melgeek-made68-air.json"),
+    include_str!("../data/devices/epomaker-magcore-87.json"),
+    include_str!("../data/devices/neo65-sonic-he.json"),
+    include_str!("../data/devices/neo65-sonic-he-iso.json"),
+    include_str!("../data/devices/langtu-boom68.json"),
+    include_str!("../data/devices/aula-hero.json"),
 ];
 
 fn hex<'de, D: Deserializer<'de>>(d: D) -> Result<u16, D::Error> {
@@ -83,6 +130,13 @@ pub struct UsbMatch {
     /// The collection must have this input report (Razer's analog report 7 or 11).
     #[serde(default)]
     pub report_id: Option<u8>,
+    /// The USB interface it must be on, where the keyboard has look-alikes on others.
+    #[serde(default)]
+    pub interface: Option<i32>,
+    /// Input and output reports must both be this long, ID included (keyboards with several vendor
+    /// collections whose usage isn't known).
+    #[serde(default)]
+    pub report_len: Option<u16>,
 }
 
 impl UsbMatch {
@@ -114,6 +168,17 @@ pub struct SonixOptions {
     /// pressed key need longer than the AK680's single-key stream).
     #[serde(default)]
     pub fresh_ms: Option<u32>,
+    /// The exact USB product name required, for a keyboard whose USB ID another one shares
+    /// (0C45:80CC is the Fire Phoenix BK-X68 and the Alumix 104).
+    #[serde(default)]
+    pub usb_name: Option<String>,
+    /// Send the stream on/off commands without the last-chunk flag, as the BK-X68's software does.
+    #[serde(default)]
+    pub plain_stream_switch: bool,
+    /// The stream may pause while keys are held still, so silence doesn't clear held depths;
+    /// the keyboard's own key events release them.
+    #[serde(default)]
+    pub quiet_when_still: bool,
 }
 
 /// How far support has been verified: `tested` on real hardware by a maintainer, `community`
@@ -363,6 +428,13 @@ pub fn variant(family: &Model, identity: &str) -> Option<&'static Model> {
     load_variant(entry.1, |m| m.id == entry.0)
 }
 
+/// The model whose USB match fits a collection and passes `ok`. A match naming the product ID wins
+/// over one for a whole brand (DrunkDeer, CritHit and Redragon boards use NuPhy's vendor ID).
+pub fn model_for_usb(vid: u16, pid: u16, usage_page: u16, usage: u16, ok: impl Fn(&UsbMatch) -> bool) -> Option<&'static Model> {
+    let hits = || models().iter().filter_map(|m| m.usb_match(vid, pid, usage_page, usage).filter(|u| ok(u)).map(|u| (m, u)));
+    hits().find(|(_, u)| u.pid.is_some()).or_else(|| hits().next()).map(|(m, _)| m)
+}
+
 /// Parse a family's variant file and keep (leak) the variant `pick` chooses, once per variant.
 fn load_variant(family_id: &str, pick: impl Fn(&Model) -> bool) -> Option<&'static Model> {
     static LOADED: OnceLock<Mutex<Vec<&'static Model>>> = OnceLock::new();
@@ -533,6 +605,18 @@ mod tests {
         assert_eq!(m.height_units, 5.0);
         let w = m.layout.iter().find(|k| k.pos == 34).unwrap();
         assert_eq!((w.x, w.y, w.w, w.h), (2.5, 1.0, 1.0, 1.0));
+    }
+
+    #[test]
+    fn bk_x68_definition() {
+        let m = model("fire-phoenix-bk-x68").unwrap();
+        assert!(m.matches(0x0C45, 0x80CC, 0xFF68, 0x61));
+        assert!(!m.matches(0x0C45, 0xFEFE, 0xFF59, 0x61)); // its 2.4 GHz receiver
+        assert_eq!(m.keys.len(), 68);
+        assert_eq!((m.keys[&34].hid, m.keys[&103].hid), (26, 73)); // W, Insert
+        assert_eq!(m.sonix.usb_name.as_deref(), Some("BK-X68"));
+        assert!(m.sonix.plain_stream_switch && m.sonix.quiet_when_still);
+        assert!(!model("ajazz-ak680-v2-he").unwrap().sonix.plain_stream_switch);
     }
 
     #[test]

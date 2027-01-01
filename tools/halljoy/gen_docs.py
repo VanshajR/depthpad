@@ -11,9 +11,12 @@ ROOT = REPO
 DATA = os.path.join(ROOT, "crates", "depthpad-core", "data")
 SOURCE = {  # driver -> where the protocol comes from
     "sonix-ajazz": "Depthpad / HallJoy", "replay": None,
-    "wooting": "AnalogSense", "razer": "AnalogSense", "nuphy": "AnalogSense", "drunkdeer": "AnalogSense",
-    "keychron": "AnalogSense", "madlions": "AnalogSense", "bytech": "AnalogSense",
+    "wooting": "AnalogSense", "razer": "AnalogSense", "drunkdeer": "AnalogSense",
+    "nuphy": "AnalogSense", "keychron": "AnalogSense", "madlions": "AnalogSense", "bytech": "AnalogSense",
 }
+# families whose own entry is a board too, and ones that cover more boards than they name
+NAMED = {"logitech-g512-x-75"}
+LISTS = {"sparklink-he": "about 550 USB IDs from the makers' own list, including AULA, EWEADN, IPI and IROK boards"}
 devices = {}
 for f in glob.glob(os.path.join(DATA, "devices", "*.json")):
     d = json.load(open(f, encoding="utf8"))
@@ -23,6 +26,10 @@ for d in devices.values():
     src = SOURCE.get(d["driver"], "HallJoy")
     vf = os.path.join(DATA, "variants", d["id"] + ".json")
     if os.path.exists(vf):
+        if d["id"] in LISTS:
+            boards.append((d["vendor"], d["name"], d["status"], src, LISTS[d["id"]]))
+        elif not any(v["name"] == d["name"] for v in json.load(open(vf, encoding="utf8"))["variants"]) and d["id"] in NAMED:
+            boards.append((d["vendor"], d["name"], d["status"], src, d.get("note")))
         for v in json.load(open(vf, encoding="utf8"))["variants"]:
             boards.append((v.get("vendor", d["vendor"]), v["name"], d["status"], src, d.get("note")))
     elif d["driver"] != "replay":
@@ -57,7 +64,7 @@ for vendor in sorted(by, key=str.lower):
     lines += [f"## {vendor}", ""]
     for name, status, src, note in sorted(by[vendor], key=lambda b: b[0].lower()):
         tag = "**tested**" if status == "tested" else status
-        extra = f" ({note})" if note and src == "AnalogSense" and ("Synapse" in note or "firmware" in note) else ""
+        extra = f" ({note})" if note in LISTS.values() else f" ({note})" if note and src == "AnalogSense" and ("Synapse" in note or "firmware" in note) else ""
         lines.append(f"- {name}: {tag}, from {src}{extra}")
     lines.append("")
 open(os.path.join(ROOT, "docs", "KEYBOARDS.md"), "w", encoding="utf8", newline="\n").write("\n".join(lines))

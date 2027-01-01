@@ -51,6 +51,8 @@ unsafe impl Send for DeviceLock {}
 pub struct Keyboard {
     dev: HidCollection,
     pub info: DeviceInfo,
+    /// Whether the stream on/off commands carry the last-chunk flag.
+    switch_flag: bool,
     _lock: DeviceLock,
 }
 
@@ -76,6 +78,11 @@ impl Keyboard {
             _ => return Err(user_error(format!("More than one {name} is connected. Connect only one."))),
         }
         let (path, vid, pid, usb_name) = &devices[0];
+        if let Some(want) = &model.sonix.usb_name {
+            if !usb_name.trim().eq_ignore_ascii_case(want) {
+                return Err(user_error(format!("This keyboard ({vid:04X}:{pid:04X}, \"{usb_name}\") isn't a {name}; it shares its USB ID.")));
+            }
+        }
         let lock = DeviceLock::acquire(&format!("Local\\Depthpad-{vid:04X}-{pid:04X}"))?;
         if !lock.1 {
             return Err(user_error("Another Depthpad window or command line is already using the keyboard."));
@@ -94,6 +101,7 @@ impl Keyboard {
         let mut kb = Self {
             dev,
             info: DeviceInfo { vid: 0, pid: 0, version: String::new(), manufacturer: 0, product: 0, rt_precision: 0 },
+            switch_flag: !model.sonix.plain_stream_switch,
             _lock: lock,
         };
         let opts = &model.sonix;
@@ -183,12 +191,12 @@ impl Keyboard {
     }
 
     pub fn start_stream(&mut self) -> io::Result<bool> {
-        self.dev.write(&protocol::request(protocol::SIMULATION_ON, 0, 0, true, &[]), 250)?;
+        self.dev.write(&protocol::request(protocol::SIMULATION_ON, 0, 0, self.switch_flag, &[]), 250)?;
         Ok(self.await_reply(protocol::SIMULATION_ON, 0, 0, 0.3, true)?.is_some())
     }
 
     pub fn stop_stream(&mut self) -> io::Result<bool> {
-        self.dev.write(&protocol::request(protocol::SIMULATION_OFF, 0, 0, true, &[]), 250)?;
+        self.dev.write(&protocol::request(protocol::SIMULATION_OFF, 0, 0, self.switch_flag, &[]), 250)?;
         Ok(self.await_reply(protocol::SIMULATION_OFF, 0, 0, 0.18, false)?.is_some())
     }
 
@@ -309,7 +317,7 @@ fn run(model: &'static Model, sink: Arc<dyn StreamSink>, stop: Arc<AtomicBool>, 
             Ok(None) => {}
         }
         let silent = t - last_valid;
-        if silent > CLEAR_AFTER && !cleared {
+        if silent > CLEAR_AFTER && !cleared && !model.sonix.quiet_when_still {
             sink.lost();
             cleared = true;
             set_state(StreamState::Silent);

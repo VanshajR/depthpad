@@ -234,6 +234,31 @@ pub fn input_report_ids(path: &str) -> Vec<u8> {
     ids
 }
 
+/// The input and output report lengths of a collection, report ID included.
+pub fn report_lengths(path: &str) -> Option<(u16, u16)> {
+    let w = wide(path);
+    let handle = unsafe { CreateFileW(PCWSTR(w.as_ptr()), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, Default::default(), None) }.ok()?;
+    let mut caps = HIDP_CAPS::default();
+    let mut ok = false;
+    unsafe {
+        let mut prep = PHIDP_PREPARSED_DATA::default();
+        if HidD_GetPreparsedData(handle, &mut prep) {
+            ok = HidP_GetCaps(prep, &mut caps) == HIDP_STATUS_SUCCESS;
+            let _ = HidD_FreePreparsedData(prep);
+        }
+        let _ = CloseHandle(handle);
+    }
+    ok.then_some((caps.InputReportByteLength, caps.OutputReportByteLength))
+}
+
+/// Whether the collection at `path` meets a model's extra conditions (`UsbMatch::matches` covers
+/// the IDs and usage).
+pub fn accepts(m: &crate::device::UsbMatch, path: &str, interface: i32) -> bool {
+    m.interface.is_none_or(|i| i == interface)
+        && m.report_len.is_none_or(|n| report_lengths(path) == Some((n, n)))
+        && m.report_id.is_none_or(|id| input_report_ids(path).contains(&id))
+}
+
 impl Drop for HidCollection {
     fn drop(&mut self) {
         unsafe {

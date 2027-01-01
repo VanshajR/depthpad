@@ -17,7 +17,7 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde::Serialize;
 
-use crate::device::{demo, models, Model};
+use crate::device::{demo, model_for_usb, Model};
 use crate::protocols::Sample;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -104,9 +104,8 @@ pub fn detect() -> Vec<Found> {
     let mut out: Vec<Found> = Vec::new();
     for d in api.device_list() {
         let path = d.path().to_string_lossy().into_owned();
-        let Some(model) = models().iter().find(|m| {
-            m.usb_match(d.vendor_id(), d.product_id(), d.usage_page(), d.usage())
-                .is_some_and(|u| u.report_id.is_none_or(|id| crate::platform::hid::input_report_ids(&path).contains(&id)))
+        let Some(model) = model_for_usb(d.vendor_id(), d.product_id(), d.usage_page(), d.usage(), |u| {
+            crate::platform::hid::accepts(u, &path, d.interface_number())
         }) else {
             continue;
         };

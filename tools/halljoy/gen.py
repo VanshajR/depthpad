@@ -15,7 +15,6 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import families  # noqa: E402
 
 ROOT = CORE
 LAYOUTS = json.load(open(os.path.join(HERE, "hj_layouts.json"), encoding="utf8"))
@@ -169,6 +168,8 @@ def dump(obj):
 
 
 def main():
+    import families  # uses this module
+
     FAMILIES = families.FAMILIES
     index, files = [], []
     for fam in FAMILIES:

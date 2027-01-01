@@ -1,5 +1,7 @@
-//! IROK MG75 Max and Everglide SU75 Pro (JingTai V2 "SparkLink" firmware), from HallJoy's
-//! `backend_sparklink.inc` and `sparklink_key_codes.h`.
+//! IROK MG75 Max, Everglide SU75, AULA AG75, Weikav EG75 HE, IPI Flash 75 PRO and the other
+//! keyboards on the makers' own SparkLink list (JingTai V2 firmware), from HallJoy's
+//! `backend_sparklink.inc`, `sparklink_key_codes.h` and `sparklink_official_identities.h`.
+//! Only listed USB IDs are ever talked to: 01 02 resets some other makers' keyboards.
 //!
 //! Vendor collection FFB0:0001, 64-byte packets. 01 02 is device info; 03 01 00 <row> gives a
 //! row's 21 key codes (u16 LE from byte 4), and 04 03 01 <row> the row's 21 travels, polled one
@@ -45,6 +47,8 @@ enum Step {
 }
 
 pub struct SparkLink {
+    /// "VID-PID": what the models are told apart by.
+    usb_id: String,
     step: Step,
     sent_at: Option<f64>,
     failures: u32,
@@ -59,6 +63,7 @@ pub struct SparkLink {
 impl Default for SparkLink {
     fn default() -> Self {
         Self {
+            usb_id: String::new(),
             step: Step::Info, sent_at: None, failures: 0, attempts: 0, codes: [[0; COLS]; ROWS as usize], rows: 0,
             full: vec![FULL_DEFAULT; ROWS as usize * COLS], matrix: Matrix::default(), empty_run: 0,
         }
@@ -66,6 +71,10 @@ impl Default for SparkLink {
 }
 
 impl SparkLink {
+    pub fn new(usb: &crate::protocols::UsbInfo) -> Self {
+        Self { usb_id: format!("{:04X}-{:04X}", usb.vendor_id, usb.product_id), ..Self::default() }
+    }
+
     fn ask(&mut self, step: Step) -> Vec<Out> {
         self.step = step;
         self.sent_at = None;
@@ -170,6 +179,10 @@ impl AnalogProtocol for SparkLink {
             _ if self.failures >= FAILURES => self.start(),
             s => self.ask(s),
         }
+    }
+
+    fn identity(&self) -> Option<String> {
+        (!self.usb_id.is_empty() && matches!(self.step, Step::Poll(_))).then(|| self.usb_id.clone())
     }
 
     fn problem(&self) -> Option<String> {
